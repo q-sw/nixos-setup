@@ -1,0 +1,16 @@
+# Nix & Flake
+result
+result-*
+.direnv/
+.cache/
+
+# SOPS unencrypted keys
+*.dec
+.env
+.env.local
+
+# Swap / Temp files
+*.swp
+*.swo
+*~
+.DS_Store

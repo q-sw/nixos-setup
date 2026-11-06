@@ -1,0 +1,36 @@
+.DEFAULT_GOAL := help
+
+HOST ?= thinkpad
+
+.PHONY: help
+help: ## Afficher l'aide
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
+
+.PHONY: switch
+switch: ## Rebuild et activer la configuration NixOS
+	sudo nixos-rebuild switch --flake .#$(HOST)
+
+.PHONY: test
+test: ## Tester la configuration sans l'ajouter au boot
+	sudo nixos-rebuild test --flake .#$(HOST)
+
+.PHONY: boot
+boot: ## Compiler et ajouter au boot sans activer immédiatement
+	sudo nixos-rebuild boot --flake .#$(HOST)
+
+.PHONY: check
+check: ## Vérifier la validité statique du flake sans build
+	nix flake check --no-build
+
+.PHONY: update
+update: ## Mettre à jour les dépendances du flake (flake.lock)
+	nix flake update
+
+.PHONY: fmt
+fmt: ## Formater le code Nix du dépôt
+	nix fmt || nixpkgs-fmt .
+
+.PHONY: gc
+gc: ## Nettoyer les générations obsolètes et le Nix store
+	sudo nix-collect-garbage -d
+	nix-collect-garbage -d
