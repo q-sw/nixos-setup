@@ -16,6 +16,9 @@
     # Virtualization
     ./virtualization/docker.nix
 
+    # Hardware
+    ./hardware/bluetooth.nix
+
     # Security
     ./security/polkit.nix
     ./security/sops.nix
