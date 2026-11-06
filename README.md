@@ -61,6 +61,8 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 * `Super + 1 .. 0` : Aller sur le workspace 1 à 10
 * `Super + Shift + 1 .. 0` : Envoyer la fenêtre sur le workspace 1 à 10
 * `Super + Shift + s` : Capture d'écran de zone (copiée dans le presse-papier via `grim` + `slurp`)
+* `Super + Shift + w` : Menu **Wi-Fi** rapide via Rofi (`networkmanager_dmenu`)
+* `Super + Shift + b` : Gestionnaire **Bluetooth** graphique (`blueman-manager`)
 * `Super + Esc` : Verrouiller l'écran instantanément (`swaylock`)
 * **Session de démarrage automatique** :
   * **Workspace 1** : Terminal Ghostty
@@ -69,6 +71,9 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
   * **Workspace 4** : KeePassXC (assigné automatiquement)
   * **Focus initial** : Workspace 1 (terminal actif)
 * **Touches multimédias** : Volume via `wpctl`, luminosité via `brightnessctl`
+* **Réseau & Bluetooth au clavier dans le terminal** :
+  * `wifi` : Ouvre `nmtui` pour gérer les connexions Wi-Fi en mode texte
+  * `bt` : Ouvre `bluetui` pour appairer et connecter les appareils Bluetooth au clavier
 * **Gestion multi-écran & Dock** :
   * Profils dynamiques **Kanshi** (`undocked`, `docked-triple`, `docked-clamshell`)
   * Mode **Clamshell** intelligent : si un écran externe est branché, fermer le capot éteint uniquement l'écran du ThinkPad et conserve le poste actif. Si aucun écran externe n'est présent, verrouillage automatique `swaylock`.
