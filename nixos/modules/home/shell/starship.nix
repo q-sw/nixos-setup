@@ -54,7 +54,7 @@
 
       python = {
         symbol = " ";
-        format = "via [${symbol}${pyenv_prefix}(${version} )(\\($virtualenv\\) )]($style)";
+        format = "via [$symbol($version )(\\($virtualenv\\) )]($style)";
         style = "bold #f9e2af";
       };
 

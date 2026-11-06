@@ -45,12 +45,12 @@
         ];
       };
 
-      formatter.${system} = pkgs.nixfmt-rfc-style;
+      formatter.${system} = pkgs.nixfmt;
 
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
           git
-          nixfmt-rfc-style
+          nixfmt
           statix
           deadnix
           sops

@@ -6,6 +6,8 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    withRuby = false;
+    withPython3 = true;
 
     plugins = with pkgs.vimPlugins; [
       # Thème & UI
@@ -46,7 +48,7 @@
       # Formatters & Linters
       ruff
       golangci-lint
-      nixfmt-rfc-style
+      nixfmt
       statix
 
       # Outils CLI requis par Telescope / Treesitter

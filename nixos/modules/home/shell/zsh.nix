@@ -41,7 +41,7 @@
       nix-check = "nix flake check --no-build";
     };
 
-    initExtra = ''
+    initContent = ''
       # Complétion insensible à la casse
       zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
       # Navigation dans les menus au clavier
