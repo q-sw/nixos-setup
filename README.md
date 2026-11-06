@@ -94,6 +94,10 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 
 ### 3. Neovim (`Leader = Espace`)
 
+* `Tab` / `Shift + Tab` : Passer à l'**onglet suivant / précédent** (façon VSCode)
+* `<leader>x` / `<leader>bd` : Fermer l'onglet actif
+* `<leader>be` : Saut direct sur un onglet via lettre (*BufferLinePick*)
+* `<leader>bX` : Fermer tous les autres onglets
 * `<leader>ai` : **Basculer le terminal flottant IA (`agy`)** avec synchronisation et `autoread` instantané
 * `-` : Ouvrir **Oil.nvim** pour naviguer dans l'arborescence comme un fichier texte
 * `<leader>ff` : Recherche de fichiers (**Telescope**)
