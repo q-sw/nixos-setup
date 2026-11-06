@@ -107,6 +107,10 @@ in
         # Captures d'écran avec slurp et wl-copy
         "${mod}+Shift+s" = "exec grim -g \"$(slurp)\" - | wl-copy";
 
+        # Gestion réseau et Bluetooth
+        "${mod}+Shift+w" = "exec networkmanager_dmenu";
+        "${mod}+Shift+b" = "exec blueman-manager";
+
         # Verrouillage écran manuel
         "${mod}+Escape" = "exec swaylock -f";
 
@@ -137,6 +141,9 @@ in
 
       # Démarrage automatique de la session de travail
       startup = [
+        # Applets de la barre système (Wi-Fi et Bluetooth)
+        { command = "nm-applet --indicator"; }
+        { command = "blueman-applet"; }
         # Workspace 1 : Terminal Ghostty
         { command = "swaymsg 'workspace number 1; exec ghostty'"; }
         # Workspace 2 : Google Chrome

@@ -14,7 +14,7 @@
 
         modules-left = [ "sway/workspaces" "sway/mode" "sway/window" ];
         modules-center = [ "clock" ];
-        modules-right = [ "pulseaudio" "network" "cpu" "memory" "battery" "tray" ];
+        modules-right = [ "pulseaudio" "bluetooth" "network" "cpu" "memory" "battery" "tray" ];
 
         "sway/workspaces" = {
           disable-scroll = true;
@@ -52,11 +52,22 @@
           format-icons = [ "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹" ];
         };
 
+        "bluetooth" = {
+          format = "󰂯 {status}";
+          format-connected = "󰂱 {device_alias}";
+          format-connected-battery = "󰂱 {device_alias} {device_battery_percentage}%";
+          tooltip-format = "{controller_alias}\t{controller_address}\n\n{num_connections} connecté(s)";
+          tooltip-format-connected = "{controller_alias}\t{controller_address}\n\n{num_connections} connecté(s)\n\n{device_enumerate}";
+          tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
+          on-click = "blueman-manager";
+        };
+
         "network" = {
           format-wifi = " {essid}";
           format-ethernet = "󰈀 {ipaddr}/{cidr}";
-          format-disconnected = "󰖪 Disconnected";
+          format-disconnected = "󰖪 Déconnecté";
           tooltip-format = "{ifname} via {gwaddr}";
+          on-click = "networkmanager_dmenu";
         };
 
         "pulseaudio" = {
@@ -106,11 +117,15 @@
         color: #11111b;
       }
 
-      #clock, #battery, #cpu, #memory, #network, #pulseaudio, #tray {
+      #clock, #battery, #cpu, #memory, #network, #pulseaudio, #bluetooth, #tray {
         padding: 0 10px;
         margin: 4px 2px;
         background-color: #181825;
         border-radius: 6px;
+      }
+
+      #bluetooth {
+        color: #89b4fa;
       }
 
       #clock {

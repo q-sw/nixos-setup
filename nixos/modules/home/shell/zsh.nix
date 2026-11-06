@@ -31,6 +31,10 @@
       # AI Assistant
       ai = "agy";
 
+      # Réseau & Bluetooth (TUI clavier)
+      wifi = "nmtui";
+      bt = "bluetui";
+
       # Outils SRE / DevOps
       k = "kubectl";
       tf = "terraform";
