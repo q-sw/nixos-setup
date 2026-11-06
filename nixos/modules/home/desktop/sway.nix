@@ -122,6 +122,30 @@ in
       };
 
       bars = [ ]; # Waybar gère la barre de statut
+
+      # Assignation automatique des fenêtres aux workspaces dédiés
+      assigns = {
+        "2" = [
+          { app_id = "^google-chrome.*$"; }
+          { class = "^Google-chrome.*$"; }
+        ];
+        "4" = [
+          { app_id = "^org\\.keepassxc\\.KeePassXC$"; }
+          { class = "^KeePassXC$"; }
+        ];
+      };
+
+      # Démarrage automatique de la session de travail
+      startup = [
+        # Workspace 1 : Terminal Ghostty
+        { command = "swaymsg 'workspace number 1; exec ghostty'"; }
+        # Workspace 2 : Google Chrome
+        { command = "google-chrome"; }
+        # Workspace 4 : KeePassXC
+        { command = "keepassxc"; }
+        # Focus final sur le workspace 1 (terminal prêt à travailler)
+        { command = "swaymsg 'workspace number 1'"; }
+      ];
     };
 
     extraConfig = ''

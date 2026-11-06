@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -8,5 +8,10 @@
     ./mako.nix
     ./swaylock.nix
     ./kanshi.nix
+  ];
+
+  home.packages = with pkgs; [
+    google-chrome
+    keepassxc
   ];
 }
