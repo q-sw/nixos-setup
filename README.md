@@ -53,6 +53,7 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 ### 1. Sway Window Manager (`Mod = Super`)
 
 * `Super + Enter` : Ouvrir un terminal Ghostty
+* `Super + a` : Ouvrir une fenêtre flottante avec l'agent IA **Antigravity (`agy`)**
 * `Super + d` : Lanceur d'applications Rofi (thème Catppuccin)
 * `Super + Shift + q` : Fermer la fenêtre active
 * `Super + h / j / k / l` : Déplacer le focus (gauche / bas / haut / droite)
@@ -66,6 +67,7 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 
 ### 2. Tmux (`Préfixe = Ctrl-a`)
 
+* `Ctrl-a + a` : **Popup flottante de l'agent IA (`agy`)** dans le répertoire courant du projet
 * `Ctrl-a + |` : Scinder le panneau verticalement (conserve le répertoire courant)
 * `Ctrl-a + -` : Scinder le panneau horizontalement (conserve le répertoire courant)
 * `Ctrl-h / j / k / l` : Navigation fluide transparente entre fenêtres Neovim et panneaux Tmux
@@ -76,6 +78,7 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 
 ### 3. Neovim (`Leader = Espace`)
 
+* `<leader>ai` : **Basculer le terminal flottant IA (`agy`)** avec synchronisation et `autoread` instantané
 * `-` : Ouvrir **Oil.nvim** pour naviguer dans l'arborescence comme un fichier texte
 * `<leader>ff` : Recherche de fichiers (**Telescope**)
 * `<leader>fg` : Recherche plein texte (**Live Grep**)
