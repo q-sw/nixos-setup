@@ -39,6 +39,12 @@ in
         titlebar = false;
       };
 
+      floating = {
+        criteria = [
+          { title = "^Antigravity AI$"; }
+        ];
+      };
+
       colors = {
         focused = {
           border = "#cba6f7";
@@ -74,6 +80,7 @@ in
         # Lancement applications
         "${mod}+Return" = "exec ghostty";
         "${mod}+d" = "exec rofi -show drun";
+        "${mod}+a" = "exec ghostty --title='Antigravity AI' -e agy";
         "${mod}+Shift+q" = "kill";
 
         # Navigation Vim-like
