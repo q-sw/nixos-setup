@@ -40,6 +40,8 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 | :--- | :--- |
 | `make switch` | Rebuild et active la configuration sur le poste (`nixos-rebuild switch`) |
 | `make test` | Teste la configuration dans la session courante sans l'ajouter au bootloader |
+| `make vm` | Compile la machine virtuelle QEMU de test (`system.build.vm`) |
+| `make vm-run` | Compile et lance la machine virtuelle QEMU de test en mode graphique |
 | `make boot` | Compile et ajoute au bootloader pour le prochain démarrage |
 | `make check` | Vérifie statiquement l'évaluation du Flake sans build (`nix flake check --no-build`) |
 | `make update` | Met à jour le verrou de dépendances (`flake.lock`) |
