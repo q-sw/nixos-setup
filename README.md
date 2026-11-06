@@ -62,6 +62,12 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 * `Super + Shift + 1 .. 0` : Envoyer la fenêtre sur le workspace 1 à 10
 * `Super + Shift + s` : Capture d'écran de zone (copiée dans le presse-papier via `grim` + `slurp`)
 * `Super + Esc` : Verrouiller l'écran instantanément (`swaylock`)
+* **Session de démarrage automatique** :
+  * **Workspace 1** : Terminal Ghostty
+  * **Workspace 2** : Google Chrome (assigné automatiquement)
+  * **Workspace 3** : Espace libre
+  * **Workspace 4** : KeePassXC (assigné automatiquement)
+  * **Focus initial** : Workspace 1 (terminal actif)
 * **Touches multimédias** : Volume via `wpctl`, luminosité via `brightnessctl`
 * **Gestion multi-écran & Dock** :
   * Profils dynamiques **Kanshi** (`undocked`, `docked-triple`, `docked-clamshell`)
