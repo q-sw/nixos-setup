@@ -63,7 +63,10 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 * `Super + Shift + s` : Capture d'écran de zone (copiée dans le presse-papier via `grim` + `slurp`)
 * `Super + Esc` : Verrouiller l'écran instantanément (`swaylock`)
 * **Touches multimédias** : Volume via `wpctl`, luminosité via `brightnessctl`
-* **Événement capot** : Verrouillage automatique à la fermeture du capot (`swaylock`)
+* **Gestion multi-écran & Dock** :
+  * Profils dynamiques **Kanshi** (`undocked`, `docked-triple`, `docked-clamshell`)
+  * Mode **Clamshell** intelligent : si un écran externe est branché, fermer le capot éteint uniquement l'écran du ThinkPad et conserve le poste actif. Si aucun écran externe n'est présent, verrouillage automatique `swaylock`.
+  * Utilitaire graphique `wdisplays` pour ajuster à la souris en réunion / vidéo-projecteur.
 
 ### 2. Tmux (`Préfixe = Ctrl-a`)
 
