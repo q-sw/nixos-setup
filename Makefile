@@ -22,6 +22,14 @@ boot: ## Compiler et ajouter au boot sans activer immédiatement
 check: ## Vérifier la validité statique du flake sans build
 	nix flake check --no-build
 
+.PHONY: vm
+vm: ## Compiler la machine virtuelle QEMU de test
+	nix build .#nixosConfigurations.$(HOST).config.system.build.vm
+
+.PHONY: vm-run
+vm-run: vm ## Compiler et exécuter la VM QEMU de test
+	./result/bin/run-$(HOST)-vm
+
 .PHONY: update
 update: ## Mettre à jour les dépendances du flake (flake.lock)
 	nix flake update

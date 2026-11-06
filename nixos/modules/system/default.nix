@@ -7,6 +7,7 @@
     ./core/networking.nix
     ./core/locale.nix
     ./core/users.nix
+    ./core/vm.nix
 
     # Desktop
     ./desktop/sway.nix
