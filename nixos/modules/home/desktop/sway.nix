@@ -2,6 +2,15 @@
 
 let
   mod = "Mod4";
+
+  # Script de gestion intelligente du capot (Clamshell mode si écran externe branché)
+  clamshellScript = pkgs.writeShellScript "sway-clamshell" ''
+    if ${pkgs.sway}/bin/swaymsg -t get_outputs | ${pkgs.jq}/bin/jq -e '.[] | select(.name != "eDP-1" and .active == true)' > /dev/null; then
+      ${pkgs.sway}/bin/swaymsg output eDP-1 disable
+    else
+      ${pkgs.swaylock}/bin/swaylock -f
+    fi
+  '';
 in
 {
   wayland.windowManager.sway = {
@@ -116,8 +125,18 @@ in
     };
 
     extraConfig = ''
-      # Verrouillage automatique à la fermeture du capot
-      bindswitch --reload --locked lid:on exec swaylock -f
+      # Gestion intelligente du capot (Clamshell si écran externe branché, sinon verrouillage)
+      bindswitch --reload --locked lid:on exec ${clamshellScript}
+      bindswitch --reload --locked lid:off exec ${pkgs.sway}/bin/swaymsg output eDP-1 enable
+
+      # Assignation résiliente des workspaces avec fallback vers l'écran interne du portable
+      workspace 1 output DP-12 DP-9 eDP-1
+      workspace 2 output DP-12 DP-9 eDP-1
+      workspace 3 output DP-12 DP-9 eDP-1
+      workspace 4 output DP-9 DP-12 eDP-1
+      workspace 5 output DP-9 DP-12 eDP-1
+      workspace 6 output DP-9 DP-12 eDP-1
+      workspace 10 output eDP-1
     '';
   };
 

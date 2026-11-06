@@ -7,5 +7,6 @@
     ./rofi.nix
     ./mako.nix
     ./swaylock.nix
+    ./kanshi.nix
   ];
 }
