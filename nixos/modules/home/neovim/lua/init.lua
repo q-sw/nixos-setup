@@ -9,6 +9,7 @@ require("config.autocmds")
 
 -- Chargement des modules de plugins
 require("plugins.theme")
+require("plugins.bufferline")
 require("plugins.oil")
 require("plugins.telescope")
 require("plugins.treesitter")
