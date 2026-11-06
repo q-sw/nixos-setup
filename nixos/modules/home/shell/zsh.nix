@@ -28,6 +28,9 @@
       vi = "nvim";
       vim = "nvim";
 
+      # AI Assistant
+      ai = "agy";
+
       # Outils SRE / DevOps
       k = "kubectl";
       tf = "terraform";
