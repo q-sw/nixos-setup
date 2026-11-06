@@ -1,6 +1,7 @@
 # Nix & Flake
 result
 result-*
+*.qcow2
 .direnv/
 .cache/
 

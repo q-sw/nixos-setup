@@ -60,5 +60,6 @@
   };
 
   # Déploiement de la configuration Lua modulaire
-  xdg.configFile."nvim".source = ./lua;
+  xdg.configFile."nvim/init.lua".source = ./init.lua;
+  xdg.configFile."nvim/lua".source = ./lua;
 }
