@@ -48,6 +48,9 @@
 
       # Persistance automatique via continuum
       set -g @continuum-restore 'on'
+
+      # Popup flottante pour l'agent IA agy (Ctrl-a a)
+      bind a display-popup -E -w 85% -h 85% -d "#{pane_current_path}" "agy"
     '';
   };
 }
