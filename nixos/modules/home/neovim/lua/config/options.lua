@@ -31,6 +31,7 @@ opt.termguicolors = true
 opt.updatetime = 250
 opt.timeoutlen = 300
 opt.clipboard = "unnamedplus" -- synchronisation Wayland wl-clipboard
+opt.autoread = true -- rechargement automatique des fichiers modifiés par agy / externe
 
 -- Fichiers temporaires
 opt.swapfile = false

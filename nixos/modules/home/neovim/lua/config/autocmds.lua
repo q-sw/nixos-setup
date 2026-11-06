@@ -27,3 +27,9 @@ autocmd("BufWritePre", {
   pattern = "*",
   command = [[%s/\s\+$//e]],
 })
+
+-- Rechargement automatique des fichiers modifiés par agy (FocusGained / BufEnter)
+autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+  group = augroup("auto_read_check", { clear = true }),
+  command = "if mode() != 'c' | checktime | endif",
+})
