@@ -1,0 +1,93 @@
+# 💻 ThinkPad NixOS Platform
+
+Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, optimisée pour un ThinkPad avec un workflow **100% clavier**.
+
+---
+
+## 🏗️ Architecture du Dépôt
+
+```text
+.
+├── flake.nix                         # Point d'entrée déclaratif unifié
+├── flake.lock                        # Arbre des dépendances verrouillées
+├── Makefile                          # Commandes d'administration et de cycle de vie
+├── nixos/
+│   ├── deployments/
+│   │   └── thinkpad/
+│   │       ├── default.nix           # Point d'assemblage du système et de Home-Manager
+│   │       ├── hardware-configuration.nix
+│   │       └── disko.nix             # Partitionnement Disko (EFI + LUKS + ext4)
+│   └── modules/
+│       ├── system/                   # Modules NixOS machine
+│       │   ├── core/                 # Boot, réseau, locales, utilisateur qsw
+│       │   ├── security/             # sops-nix, PAM swaylock, polkit
+│       │   ├── virtualization/       # Démon Docker
+│       │   └── desktop/              # Sway système, PipeWire, polices
+│       └── home/                     # Modules utilisateur Home-Manager
+│           ├── common/               # Git, outils CLI SRE (k8s, terraform, gcloud, vault)
+│           ├── shell/                # Zsh, Starship, direnv, fzf, zoxide, bat, eza
+│           ├── terminal/             # Ghostty + Tmux (prefix Ctrl-a, tmux-resurrect)
+│           ├── desktop/              # Sway config, Waybar, Rofi, Mako, swayidle, swaylock
+│           └── neovim/               # Neovim modulaire en Lua (Oil, Telescope, LSPs SRE)
+└── secrets/                          # Fichiers de secrets chiffrés avec SOPS
+```
+
+---
+
+## ⚡ Commandes Usuelles (`Makefile`)
+
+| Commande | Action |
+| :--- | :--- |
+| `make switch` | Rebuild et active la configuration sur le poste (`nixos-rebuild switch`) |
+| `make test` | Teste la configuration dans la session courante sans l'ajouter au bootloader |
+| `make boot` | Compile et ajoute au bootloader pour le prochain démarrage |
+| `make check` | Vérifie statiquement l'évaluation du Flake sans build (`nix flake check --no-build`) |
+| `make update` | Met à jour le verrou de dépendances (`flake.lock`) |
+| `make fmt` | Formate le code Nix avec `nixfmt` |
+| `make gc` | Nettoie les anciennes générations et optimise le store |
+
+---
+
+## ⌨️ Aide-Mémoire des Raccourcis Clavier
+
+### 1. Sway Window Manager (`Mod = Super`)
+
+* `Super + Enter` : Ouvrir un terminal Ghostty
+* `Super + d` : Lanceur d'applications Rofi (thème Catppuccin)
+* `Super + Shift + q` : Fermer la fenêtre active
+* `Super + h / j / k / l` : Déplacer le focus (gauche / bas / haut / droite)
+* `Super + Shift + h / j / k / l` : Déplacer la fenêtre
+* `Super + 1 .. 0` : Aller sur le workspace 1 à 10
+* `Super + Shift + 1 .. 0` : Envoyer la fenêtre sur le workspace 1 à 10
+* `Super + Shift + s` : Capture d'écran de zone (copiée dans le presse-papier via `grim` + `slurp`)
+* `Super + Esc` : Verrouiller l'écran instantanément (`swaylock`)
+* **Touches multimédias** : Volume via `wpctl`, luminosité via `brightnessctl`
+* **Événement capot** : Verrouillage automatique à la fermeture du capot (`swaylock`)
+
+### 2. Tmux (`Préfixe = Ctrl-a`)
+
+* `Ctrl-a + |` : Scinder le panneau verticalement (conserve le répertoire courant)
+* `Ctrl-a + -` : Scinder le panneau horizontalement (conserve le répertoire courant)
+* `Ctrl-h / j / k / l` : Navigation fluide transparente entre fenêtres Neovim et panneaux Tmux
+* `Ctrl-a + H / J / K / L` : Redimensionner le panneau actif
+* `Ctrl-a + r` : Recharger la configuration Tmux à chaud
+* `Ctrl-a + Ctrl-s` : Sauvegarder la session Tmux (`tmux-resurrect`)
+* `Ctrl-a + Ctrl-r` : Restaurer la session Tmux (`tmux-resurrect`)
+
+### 3. Neovim (`Leader = Espace`)
+
+* `-` : Ouvrir **Oil.nvim** pour naviguer dans l'arborescence comme un fichier texte
+* `<leader>ff` : Recherche de fichiers (**Telescope**)
+* `<leader>fg` : Recherche plein texte (**Live Grep**)
+* `<leader>fb` : Liste des buffers ouverts
+* `<leader>fd` : Diagnostics LSP du projet
+* `<leader>bn` / `<leader>bp` : Buffer suivant / précédent
+* `<leader>bd` : Fermer le buffer courant
+* `Ctrl-h / j / k / l` : Traverser les splits Neovim et Tmux
+* **LSP** :
+  * `gd` : Aller à la définition
+  * `gr` : Trouver les références
+  * `K` : Documentation contextuelle (Hover)
+  * `<leader>ca` : Code action
+  * `<leader>rn` : Renommer le symbole
+  * `<leader>fm` : Formater le fichier (Go, Python, Nix, Terraform)
