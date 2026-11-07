@@ -26,8 +26,13 @@ check: ## Vérifier la validité statique du flake sans build
 vm: ## Compiler la machine virtuelle QEMU de test
 	nix build .#nixosConfigurations.$(HOST).config.system.build.vm
 
+.PHONY: vm-clean
+vm-clean: ## Supprimer l'image disque de la VM QEMU
+	rm -f $(HOST).qcow2
+
 .PHONY: vm-run
-vm-run: vm ## Compiler et exécuter la VM QEMU de test
+vm-run: vm ## Compiler et exécuter la VM QEMU de test (avec disque frais à jour)
+	rm -f $(HOST).qcow2
 	./result/bin/run-$(HOST)-vm
 
 .PHONY: update
