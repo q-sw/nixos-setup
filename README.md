@@ -55,6 +55,8 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 ### 1. Sway Window Manager (`Mod = Super`)
 
 * `Super + Enter` : Ouvrir un terminal Ghostty
+* `Super + e` : Ouvrir l'explorateur de fichiers graphique (**Nautilus**)
+* `Super + Shift + y` : Ouvrir l'explorateur de fichiers terminal (**Yazi**)
 * `Super + a` : Ouvrir une fenêtre flottante avec l'agent IA **Antigravity (`agy`)**
 * `Super + d` : Lanceur d'applications Rofi (thème Catppuccin)
 * `Super + Shift + q` : Fermer la fenêtre active
@@ -99,7 +101,7 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 * `<leader>be` : Saut direct sur un onglet via lettre (*BufferLinePick*)
 * `<leader>bX` : Fermer tous les autres onglets
 * `<leader>ai` : **Basculer le terminal flottant IA (`agy`)** avec synchronisation et `autoread` instantané
-* `-` : Ouvrir **Oil.nvim** pour naviguer dans l'arborescence comme un fichier texte
+* `-` : Ouvrir **Oil.nvim** pour naviguer dans l'arborescence (`q` ou `Échap` pour fermer sans ouvrir)
 * `<leader>ff` : Recherche de fichiers (**Telescope**)
 * `<leader>fg` : Recherche plein texte (**Live Grep**)
 * `<leader>fb` : Liste des buffers ouverts
