@@ -95,70 +95,70 @@
       }
 
       window#waybar {
-        background-color: #1e1e2e;
-        color: #cdd6f4;
-        border-bottom: 2px solid #313244;
+        background-color: #22272e;
+        color: #adbac7;
+        border-bottom: 2px solid #373e47;
       }
 
       #workspaces button {
         padding: 0 8px;
         background-color: transparent;
-        color: #a6adc8;
+        color: #768390;
       }
 
       #workspaces button.focused {
-        background-color: #313244;
-        color: #cba6f7;
-        border-bottom: 2px solid #cba6f7;
+        background-color: #373e47;
+        color: #539bf5;
+        border-bottom: 2px solid #539bf5;
       }
 
       #workspaces button.urgent {
-        background-color: #f38ba8;
-        color: #11111b;
+        background-color: #e5534b;
+        color: #ffffff;
       }
 
       #clock, #battery, #cpu, #memory, #network, #pulseaudio, #bluetooth, #tray {
         padding: 0 10px;
         margin: 4px 2px;
-        background-color: #181825;
+        background-color: #1c2128;
         border-radius: 6px;
       }
 
       #bluetooth {
-        color: #89b4fa;
+        color: #539bf5;
       }
 
       #clock {
-        color: #89b4fa;
+        color: #539bf5;
         font-weight: bold;
       }
 
       #battery {
-        color: #a6e3a1;
+        color: #57ab5a;
       }
 
       #battery.warning {
-        color: #f9e2af;
+        color: #c69026;
       }
 
       #battery.critical {
-        color: #f38ba8;
+        color: #e5534b;
       }
 
       #network {
-        color: #94e2d5;
+        color: #39c5cf;
       }
 
       #pulseaudio {
-        color: #f5c2e7;
+        color: #b083f0;
       }
 
       #cpu {
-        color: #fab387;
+        color: #f0883e;
       }
 
       #memory {
-        color: #cba6f7;
+        color: #539bf5;
       }
     '';
   };

@@ -56,32 +56,32 @@ in
 
       colors = {
         focused = {
-          border = "#cba6f7";
-          background = "#1e1e2e";
-          text = "#cdd6f4";
-          indicator = "#b4befe";
-          childBorder = "#cba6f7";
+          border = "#539bf5";
+          background = "#22272e";
+          text = "#adbac7";
+          indicator = "#539bf5";
+          childBorder = "#539bf5";
         };
         focusedInactive = {
-          border = "#45475a";
-          background = "#1e1e2e";
-          text = "#a6adc8";
-          indicator = "#45475a";
-          childBorder = "#45475a";
+          border = "#444c56";
+          background = "#22272e";
+          text = "#768390";
+          indicator = "#444c56";
+          childBorder = "#444c56";
         };
         unfocused = {
-          border = "#313244";
-          background = "#1e1e2e";
-          text = "#6c7086";
-          indicator = "#313244";
-          childBorder = "#313244";
+          border = "#373e47";
+          background = "#1c2128";
+          text = "#768390";
+          indicator = "#373e47";
+          childBorder = "#373e47";
         };
         urgent = {
-          border = "#f38ba8";
-          background = "#eba0ac";
-          text = "#11111b";
-          indicator = "#f38ba8";
-          childBorder = "#f38ba8";
+          border = "#e5534b";
+          background = "#e5534b";
+          text = "#ffffff";
+          indicator = "#e5534b";
+          childBorder = "#e5534b";
         };
       };
 

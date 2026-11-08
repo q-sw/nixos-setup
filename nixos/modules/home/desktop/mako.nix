@@ -13,14 +13,14 @@
       border-radius = 8;
       default-timeout = 5000;
 
-      # Couleurs Catppuccin Mocha
-      background-color = "#1e1e2ee6";
-      text-color = "#cdd6f4";
-      border-color = "#cba6f7";
-      progress-color = "over #313244";
+      # Couleurs GitHub Dark Dimmed
+      background-color = "#22272ee6";
+      text-color = "#adbac7";
+      border-color = "#539bf5";
+      progress-color = "over #373e47";
 
       "urgency=high" = {
-        border-color = "#f38ba8";
+        border-color = "#e5534b";
         default-timeout = 0;
       };
     };

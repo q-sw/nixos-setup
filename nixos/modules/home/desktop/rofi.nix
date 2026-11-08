@@ -1,16 +1,16 @@
 { pkgs, ... }:
 
 let
-  catppuccinTheme = pkgs.writeText "rofi-catppuccin-mocha.rasi" ''
+  githubTheme = pkgs.writeText "rofi-github-dark-dimmed.rasi" ''
     * {
-      bg-col: #1e1e2e;
-      bg-col-light: #1e1e2e;
-      border-col: #cba6f7;
-      selected-col: #313244;
-      blue: #89b4fa;
-      fg-col: #cdd6f4;
-      fg-col2: #f38ba8;
-      grey: #6c7086;
+      bg-col: #22272e;
+      bg-col-light: #1c2128;
+      border-col: #539bf5;
+      selected-col: #373e47;
+      blue: #539bf5;
+      fg-col: #adbac7;
+      fg-col2: #e5534b;
+      grey: #768390;
       width: 600px;
       font: "JetBrainsMono Nerd Font 12";
     }
@@ -77,7 +77,7 @@ in
   programs.rofi = {
     enable = true;
     package = pkgs.rofi;
-    theme = "${catppuccinTheme}";
+    theme = "${githubTheme}";
 
     settings = {
       terminal = "${pkgs.ghostty}/bin/ghostty";
