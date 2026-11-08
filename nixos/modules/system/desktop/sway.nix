@@ -21,6 +21,9 @@
     defaultSession = "sway";
   };
 
+  # Trousseau de clés GNOME (déverrouillé automatiquement par GDM au login, recommandé par le wiki Sway)
+  services.gnome.gnome-keyring.enable = true;
+
   # Activation du démon dconf (requis pour les préférences et le mode sombre GTK / Libadwaita)
   programs.dconf.enable = true;
 
