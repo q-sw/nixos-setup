@@ -4,7 +4,7 @@
   home.packages = [ pkgs.ghostty ];
 
   xdg.configFile."ghostty/config".text = ''
-    theme = Catppuccin Mocha
+    theme = GitHub Dark Dimmed
     font-family = "JetBrainsMono Nerd Font"
     font-size = 12
     window-padding-x = 12

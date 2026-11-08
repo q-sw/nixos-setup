@@ -16,7 +16,6 @@
       vim-tmux-navigator
       resurrect
       continuum
-      catppuccin
     ];
 
     extraConfig = ''
@@ -42,9 +41,18 @@
       bind -T copy-mode-vi v send -X begin-selection
       bind -T copy-mode-vi y send -X copy-pipe-and-cancel "wl-copy"
 
-      # Catppuccin flavor
-      set -g @catppuccin_flavor 'mocha'
-      set -g @catppuccin_window_status_style 'rounded'
+      # Palette et statut GitHub Dark Dimmed
+      set -g status-position bottom
+      set -g status-style "bg=#1c2128,fg=#adbac7"
+      set -g status-left-length 40
+      set -g status-left "#[bg=#539bf5,fg=#1c2128,bold] #S #[bg=#1c2128,fg=#adbac7] "
+      set -g status-right-length 80
+      set -g status-right "#[fg=#768390]%d/%m %H:%M #[bg=#444c56,fg=#adbac7] #h "
+      set -g window-status-format "#[fg=#768390,bg=#1c2128] #I:#W "
+      set -g window-status-current-format "#[fg=#ffffff,bg=#373e47,bold] #I:#W "
+      set -g pane-border-style "fg=#373e47"
+      set -g pane-active-border-style "fg=#539bf5"
+      set -g message-style "bg=#539bf5,fg=#1c2128,bold"
 
       # Persistance automatique via continuum
       set -g @continuum-restore 'on'
