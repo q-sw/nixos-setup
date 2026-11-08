@@ -1,7 +1,7 @@
 -- Configuration de la barre d'état Lualine
 require("lualine").setup({
   options = {
-    theme = "catppuccin",
+    theme = "auto",
     component_separators = "|",
     section_separators = { left = "", right = "" },
     icons_enabled = true,
