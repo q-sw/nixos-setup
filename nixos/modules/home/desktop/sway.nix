@@ -111,6 +111,17 @@ in
         "${mod}+Shift+k" = "move up";
         "${mod}+Shift+l" = "move right";
 
+        # Déplacement d'un workspace complet vers un autre écran
+        "${mod}+o" = "move workspace to output next";
+        "${mod}+Control+h" = "move workspace to output left";
+        "${mod}+Control+j" = "move workspace to output down";
+        "${mod}+Control+k" = "move workspace to output up";
+        "${mod}+Control+l" = "move workspace to output right";
+        "${mod}+Control+Left" = "move workspace to output left";
+        "${mod}+Control+Down" = "move workspace to output down";
+        "${mod}+Control+Up" = "move workspace to output up";
+        "${mod}+Control+Right" = "move workspace to output right";
+
         # Captures d'écran avec slurp et wl-copy
         "${mod}+Shift+s" = "exec grim -g \"$(slurp)\" - | wl-copy";
 
