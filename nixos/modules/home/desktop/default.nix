@@ -13,6 +13,7 @@
 
   home.packages = with pkgs; [
     google-chrome
+    zenity # Boîtes de dialogue système pour Chrome / Electron / scripts
     keepassxc
     nautilus # Gestionnaire de fichiers graphique GNOME
     jetbrains.goland # IDE Go JetBrains en remplacement de VSCode
