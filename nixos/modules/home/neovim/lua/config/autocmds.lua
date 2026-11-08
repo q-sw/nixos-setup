@@ -21,11 +21,35 @@ autocmd("BufReadPost", {
   end,
 })
 
--- Suppression des espaces en fin de ligne avant enregistrement
+-- Suppression des espaces en fin de ligne avant enregistrement (sauf Markdown où 2 espaces créent un retour à la ligne)
 autocmd("BufWritePre", {
   group = augroup("trim_whitespace", { clear = true }),
   pattern = "*",
-  command = [[%s/\s\+$//e]],
+  callback = function()
+    if vim.bo.filetype ~= "markdown" then
+      local cursor = vim.api.nvim_win_get_cursor(0)
+      vim.cmd([[%s/\s\+$//e]])
+      pcall(vim.api.nvim_win_set_cursor, 0, cursor)
+    end
+  end,
+})
+
+-- Formatage automatique des fichiers Markdown avec prettier à la sauvegarde
+autocmd("BufWritePre", {
+  group = augroup("markdown_autoformat", { clear = true }),
+  pattern = { "*.md", "*.markdown" },
+  callback = function()
+    local view = vim.fn.winsaveview()
+    if vim.fn.executable("prettier") == 1 then
+      vim.cmd([[%!prettier --stdin-filepath %]])
+      if vim.v.shell_error ~= 0 then
+        vim.cmd([[undo]])
+      end
+    else
+      vim.lsp.buf.format({ async = false })
+    end
+    vim.fn.winrestview(view)
+  end,
 })
 
 -- Rechargement automatique des fichiers modifiés par agy (FocusGained / BufEnter)

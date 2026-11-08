@@ -23,10 +23,11 @@
     age
     gnumake
 
-    # Manipulation de données, inspection & CLI
+    # Manipulation de données, documentation & CLI
     jq
     yq-go
     lazygit
+    glow # Visualiseur Markdown moderne dans le terminal
     fd
     tree
     btop

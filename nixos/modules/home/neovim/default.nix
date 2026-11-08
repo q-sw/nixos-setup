@@ -35,6 +35,10 @@
       cmp-path
       luasnip
       cmp_luasnip
+
+      # Markdown
+      render-markdown-nvim
+      markdown-preview-nvim
     ];
 
     extraPackages = with pkgs; [
@@ -45,12 +49,14 @@
       terraform-ls
       yaml-language-server
       dockerfile-language-server
+      marksman
 
       # Formatters & Linters
       ruff
       golangci-lint
       nixfmt
       statix
+      prettier
 
       # Outils CLI requis par Telescope / Treesitter
       ripgrep

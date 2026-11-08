@@ -59,6 +59,7 @@ local servers = {
     },
   },
   dockerls = {},
+  marksman = {},
 }
 
 -- Activation via l'API native Neovim 0.11+ (vim.lsp.config) avec repli lspconfig legacy
