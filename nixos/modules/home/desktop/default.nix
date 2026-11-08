@@ -8,12 +8,14 @@
     ./mako.nix
     ./swaylock.nix
     ./kanshi.nix
+    ./firefox.nix
   ];
 
   home.packages = with pkgs; [
     google-chrome
     keepassxc
     nautilus # Gestionnaire de fichiers graphique GNOME
+    jetbrains.goland # IDE Go JetBrains en remplacement de VSCode
 
     # Wi-Fi & Réseau
     networkmanagerapplet

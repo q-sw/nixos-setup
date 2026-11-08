@@ -89,6 +89,8 @@ in
         # Lancement applications
         "${mod}+Return" = "exec ghostty";
         "${mod}+d" = "exec rofi -show drun";
+        "${mod}+b" = "exec firefox";
+        "${mod}+Shift+g" = "exec goland";
         "${mod}+e" = "exec nautilus";
         "${mod}+Shift+y" = "exec ghostty -e yazi";
         "${mod}+a" = "exec ghostty --title='Antigravity AI' -e agy";
