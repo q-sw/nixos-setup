@@ -11,7 +11,7 @@
       wl-clipboard
       mako
       swayidle
-      swaylock
+      swaylock-effects
     ];
   };
 

@@ -8,7 +8,7 @@ let
     if ${pkgs.sway}/bin/swaymsg -t get_outputs | ${pkgs.jq}/bin/jq -e '.[] | select(.name != "eDP-1" and .active == true)' > /dev/null; then
       ${pkgs.sway}/bin/swaymsg output eDP-1 disable
     else
-      ${pkgs.swaylock}/bin/swaylock -f
+      ${pkgs.swaylock-effects}/bin/swaylock -f
     fi
   '';
 
@@ -270,12 +270,12 @@ in
   services.swayidle = {
     enable = true;
     events = {
-      before-sleep = "${pkgs.swaylock}/bin/swaylock -f";
-      lock = "${pkgs.swaylock}/bin/swaylock -f";
+      before-sleep = "${pkgs.swaylock-effects}/bin/swaylock -f";
+      lock = "${pkgs.swaylock-effects}/bin/swaylock -f";
     };
     timeouts = [
       { timeout = 300; command = "${pkgs.sway}/bin/swaymsg 'output * power off'"; resumeCommand = "${pkgs.sway}/bin/swaymsg 'output * power on'"; }
-      { timeout = 600; command = "${pkgs.swaylock}/bin/swaylock -f"; }
+      { timeout = 600; command = "${pkgs.swaylock-effects}/bin/swaylock -f"; }
     ];
   };
 }
