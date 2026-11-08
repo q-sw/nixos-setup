@@ -169,12 +169,14 @@ in
       bindswitch --reload --locked lid:off exec ${pkgs.sway}/bin/swaymsg output eDP-1 enable
 
       # Assignation résiliente des workspaces avec fallback vers l'écran interne du portable
-      workspace 1 output DP-12 DP-9 eDP-1
-      workspace 2 output DP-12 DP-9 eDP-1
-      workspace 3 output DP-12 DP-9 eDP-1
-      workspace 4 output DP-9 DP-12 eDP-1
-      workspace 5 output DP-9 DP-12 eDP-1
-      workspace 6 output DP-9 DP-12 eDP-1
+      # Samsung C27F390 (gauche / principal horizontal)
+      workspace 1 output "Samsung Electric Company C27F390 H4ZM502967" DP-8 DP-12 eDP-1
+      workspace 2 output "Samsung Electric Company C27F390 H4ZM502967" DP-8 DP-12 eDP-1
+      workspace 3 output "Samsung Electric Company C27F390 H4ZM502967" DP-8 DP-12 eDP-1
+      # HP E243i (droite / vertical portrait)
+      workspace 4 output "HP Inc. HP E243i 6CM9171GF4" DP-10 DP-9 "Samsung Electric Company C27F390 H4ZM502967" eDP-1
+      workspace 5 output "HP Inc. HP E243i 6CM9171GF4" DP-10 DP-9 "Samsung Electric Company C27F390 H4ZM502967" eDP-1
+      workspace 6 output "HP Inc. HP E243i 6CM9171GF4" DP-10 DP-9 "Samsung Electric Company C27F390 H4ZM502967" eDP-1
       workspace 10 output eDP-1
     '';
   };

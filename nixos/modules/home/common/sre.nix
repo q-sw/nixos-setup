@@ -21,6 +21,7 @@
     vault
     sops
     age
+    gnumake
 
     # Manipulation de données, inspection & CLI
     jq
