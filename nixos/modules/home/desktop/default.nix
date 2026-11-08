@@ -26,6 +26,10 @@
     blueman
     bluetui
     bluez
+
+    # Audio
+    pavucontrol
+    pulsemixer
   ];
 
   # Configuration du mode sombre GTK pour Nautilus et les applications Libadwaita / GTK3 / GTK4

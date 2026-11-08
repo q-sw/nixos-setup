@@ -51,6 +51,9 @@ in
       floating = {
         criteria = [
           { title = "^Antigravity AI$"; }
+          { app_id = "^pavucontrol$"; }
+          { app_id = "^org\\.pulseaudio\\.pavucontrol$"; }
+          { app_id = "^blueman-manager$"; }
         ];
       };
 
@@ -111,9 +114,10 @@ in
         # Captures d'écran avec slurp et wl-copy
         "${mod}+Shift+s" = "exec grim -g \"$(slurp)\" - | wl-copy";
 
-        # Gestion réseau et Bluetooth
+        # Gestion réseau, Bluetooth et Audio
         "${mod}+Shift+w" = "exec networkmanager_dmenu";
         "${mod}+Shift+b" = "exec blueman-manager";
+        "${mod}+Shift+v" = "exec pavucontrol";
 
         # Verrouillage écran manuel
         "${mod}+Escape" = "exec swaylock -f";
