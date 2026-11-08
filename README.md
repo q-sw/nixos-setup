@@ -55,6 +55,8 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 ### 1. Sway Window Manager (`Mod = Super`)
 
 * `Super + Enter` : Ouvrir un terminal Ghostty
+* `Super + b` : Ouvrir le navigateur sécurisé (**Firefox durci**)
+* `Super + Shift + g` : Ouvrir l'EDI Go (**JetBrains GoLand**)
 * `Super + e` : Ouvrir l'explorateur de fichiers graphique (**Nautilus**)
 * `Super + Shift + y` : Ouvrir l'explorateur de fichiers terminal (**Yazi**)
 * `Super + a` : Ouvrir une fenêtre flottante avec l'agent IA **Antigravity (`agy`)**
@@ -85,6 +87,12 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 
 ### 2. Tmux (`Préfixe = Ctrl-a`)
 
+* `t` *(commande shell)* : S'attache ou crée la session principale (`home` et `dotfiles`)
+* `tcs` *(commande shell)* : Sélecteur de projet interactif `fzf` dans `~/dev/` créant automatiquement 4 fenêtres :
+  * `1:vim` (éditeur)
+  * `2:git` (gestion git)
+  * `3:ia` (agent `agy` démarré automatiquement)
+  * `4:shell` (terminal de compilation)
 * `Ctrl-a + a` : **Popup flottante de l'agent IA (`agy`)** dans le répertoire courant du projet
 * `Ctrl-a + |` : Scinder le panneau verticalement (conserve le répertoire courant)
 * `Ctrl-a + -` : Scinder le panneau horizontalement (conserve le répertoire courant)
@@ -96,11 +104,14 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 
 ### 3. Neovim (`Leader = Espace`)
 
+* `jj` ou `jk` *(en insertion)* : Sortir instantanément en mode normal
 * `Tab` / `Shift + Tab` : Passer à l'**onglet suivant / précédent** (façon VSCode)
 * `<leader>x` / `<leader>bd` : Fermer l'onglet actif
 * `<leader>be` : Saut direct sur un onglet via lettre (*BufferLinePick*)
 * `<leader>bX` : Fermer tous les autres onglets
 * `<leader>ai` : **Basculer le terminal flottant IA (`agy`)** avec synchronisation et `autoread` instantané
+* `<leader>gg` : Ouvrir **Lazygit** dans un onglet Neovim dédié
+* `<leader>gs` / `<leader>gc` / `<leader>gb` : Git Status / Commits / Branches via Telescope
 * `-` : Ouvrir **Oil.nvim** pour naviguer dans l'arborescence (`q` ou `Échap` pour fermer sans ouvrir)
 * `<leader>ff` : Recherche de fichiers (**Telescope**)
 * `<leader>fg` : Recherche plein texte (**Live Grep**)
@@ -108,6 +119,8 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 * `<leader>fd` : Diagnostics LSP du projet
 * `<leader>bn` / `<leader>bp` : Buffer suivant / précédent
 * `<leader>bd` : Fermer le buffer courant
+* `Ctrl-h / j / k / l` : Traverser les splits Neovim et Tmux
+* **Surbrillance automatique** : Highlight visuel immédiat lors de la copie (`yank`)
 * `Ctrl-h / j / k / l` : Traverser les splits Neovim et Tmux
 * **LSP** :
   * `gd` : Aller à la définition
