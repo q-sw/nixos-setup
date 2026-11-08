@@ -3,7 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./disko.nix
+    # ./disko.nix # Conservé dans le dépôt pour une éventuelle réinstallation complète avec LUKS
     ../../modules/system
   ];
 
