@@ -15,11 +15,24 @@
     ];
   };
 
-  # Activation du portail XDG Wayland
+  # Activation du démon dconf (requis pour les préférences et le mode sombre GTK / Libadwaita)
+  programs.dconf.enable = true;
+
+  # Activation du portail XDG Wayland pour la transmission des paramètres et du thème
   xdg.portal = {
     enable = true;
     wlr.enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config = {
+      common = {
+        default = [ "gtk" ];
+      };
+      sway = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+      };
+    };
   };
 
   # Gestion de l'énergie et luminosité matérielle sans sudo
