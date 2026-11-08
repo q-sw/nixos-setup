@@ -7,6 +7,8 @@
     ./shell
     ./common
     ./neovim
+    ./packages/antigravity
+    ./packages/cli
   ];
 
   home.username = "qsw";

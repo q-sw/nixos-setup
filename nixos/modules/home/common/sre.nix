@@ -2,20 +2,27 @@
 
 {
   home.packages = with pkgs; [
-    # Kubernetes & Cloud
+    # Kubernetes, Réseau & Cloud
     kubectl
     k9s
     kubectx
     kubernetes-helm
+    kind
+    cilium-cli
     google-cloud-sdk
+    dnsutils
+    nettools
+    wgnord
+    podman
 
-    # IaC & Secrets
+    # IaC, Automatisation & Secrets
     terraform
+    ansible
     vault
     sops
     age
 
-    # Data manipulation & CLI
+    # Manipulation de données, inspection & CLI
     jq
     yq-go
     lazygit
