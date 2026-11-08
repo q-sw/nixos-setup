@@ -16,6 +16,7 @@
 
     # Virtualization
     ./virtualization/docker.nix
+    ./virtualization/libvirt.nix
 
     # Hardware
     ./hardware/bluetooth.nix
