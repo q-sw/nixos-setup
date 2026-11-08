@@ -9,10 +9,13 @@ let
       selected-col: #373e47;
       blue: #539bf5;
       fg-col: #adbac7;
-      fg-col2: #e5534b;
-      grey: #768390;
+      fg-muted: #768390;
+      urgent: #e5534b;
       width: 600px;
       font: "JetBrainsMono Nerd Font 12";
+
+      background-color: transparent;
+      text-color: @fg-col;
     }
 
     window {
@@ -25,6 +28,7 @@ let
 
     mainbox {
       background-color: @bg-col;
+      children: [inputbar, listview];
     }
 
     inputbar {
@@ -48,28 +52,64 @@ let
       text-color: @fg-col;
       background-color: @bg-col;
       placeholder: "Rechercher...";
-      placeholder-color: @grey;
+      placeholder-color: @fg-muted;
     }
 
     listview {
       border: 0px;
       padding: 6px 0px 0px;
-      margin: 10px 0px 0px 20px;
+      margin: 10px 20px 20px 20px;
       columns: 1;
       lines: 6;
       background-color: @bg-col;
     }
 
     element {
-      padding: 6px;
-      background-color: @bg-col;
+      padding: 8px;
+      background-color: transparent;
+      text-color: @fg-col;
+      border-radius: 6px;
+      spacing: 10px;
+      cursor: pointer;
+    }
+
+    element normal.normal {
+      background-color: transparent;
       text-color: @fg-col;
     }
 
-    element selected {
+    element alternate.normal {
+      background-color: transparent;
+      text-color: @fg-col;
+    }
+
+    element selected.normal, element selected {
       background-color: @selected-col;
-      text-color: @fg-col2;
-      border-radius: 4px;
+      text-color: @blue;
+    }
+
+    element selected.urgent {
+      background-color: @urgent;
+      text-color: #ffffff;
+    }
+
+    element normal.urgent, element alternate.urgent {
+      background-color: transparent;
+      text-color: @urgent;
+    }
+
+    element-icon {
+      size: 24px;
+      background-color: transparent;
+      cursor: inherit;
+    }
+
+    element-text {
+      background-color: transparent;
+      text-color: inherit;
+      highlight: inherit;
+      cursor: inherit;
+      vertical-align: 0.5;
     }
   '';
 in
