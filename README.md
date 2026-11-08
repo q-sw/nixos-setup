@@ -58,7 +58,7 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
 * `Super + e` : Ouvrir l'explorateur de fichiers graphique (**Nautilus**)
 * `Super + Shift + y` : Ouvrir l'explorateur de fichiers terminal (**Yazi**)
 * `Super + a` : Ouvrir une fenêtre flottante avec l'agent IA **Antigravity (`agy`)**
-* `Super + d` : Lanceur d'applications Rofi (thème Catppuccin)
+* `Super + d` : Lanceur d'applications Rofi (thème GitHub Dark Dimmed)
 * `Super + Shift + q` : Fermer la fenêtre active
 * `Super + h / j / k / l` : Déplacer le focus (gauche / bas / haut / droite)
 * `Super + Shift + h / j / k / l` : Déplacer la fenêtre
@@ -116,3 +116,14 @@ Configuration déclarative NixOS et Home-Manager basée sur **Nix Flakes**, opti
   * `<leader>ca` : Code action
   * `<leader>rn` : Renommer le symbole
   * `<leader>fm` : Formater le fichier (Go, Python, Nix, Terraform)
+
+---
+
+### 🎨 Thème et Cohérence Visuelle : GitHub Dark Dimmed
+
+L'environnement complet est harmonisé sous la palette **GitHub Dark Dimmed** :
+* **Ghostty** : Thème natif `GitHub Dark Dimmed`.
+* **Neovim** : `github-nvim-theme` (`github_dark_dimmed`), avec intégration automatique dans Lualine et Bufferline.
+* **Tmux** : Barre d'état personnalisée aux couleurs GitHub (`#22272e`, `#adbac7`, `#539bf5`).
+* **Sway / Waybar / Rofi / Mako / Swaylock** : Bordures et accents bleu GitHub (`#539bf5`), alertes rouges (`#e5534b`), fonds subtils (`#1c2128` / `#22272e`).
+* **CLI (Yazi, Lazygit, Starship, Bat)** : Palette ANSI 16 couleurs du terminal avec support complet des polices Nerd Font.
