@@ -17,6 +17,8 @@ let
     cat << 'EOF' | ${pkgs.rofi}/bin/rofi -dmenu -i -p "⌨ Raccourcis" -mesg "Filtrez par mot-clé, touche ou outil (Sway, Tmux, Neovim)" -markup-rows -theme-str 'window { width: 960px; height: 580px; } listview { lines: 14; }' > /dev/null
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Return          </span> <span color='#adbac7'>Ouvrir le terminal Ghostty</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + n               </span> <span color='#adbac7'>Quick Note Markdown du jour (Neovim)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + t               </span> <span color='#adbac7'>Ajouter rapidement une tâche To-Do (Rofi)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + t       </span> <span color='#adbac7'>Menu To-Do list interactif (Waybar / Rofi)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + d               </span> <span color='#adbac7'>Lanceur d'applications (Rofi)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + /               </span> <span color='#adbac7'>Afficher ce menu des raccourcis (Cheat Sheet)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + b               </span> <span color='#adbac7'>Lancer Firefox</span>
@@ -159,6 +161,8 @@ in
         # Lancement applications & Cheat Sheet
         "${mod}+Return" = "exec ghostty";
         "${mod}+n" = "exec ghostty -e quicknote";
+        "${mod}+t" = "exec waybar-todo add";
+        "${mod}+Shift+t" = "exec waybar-todo menu";
         "${mod}+d" = "exec rofi -show drun";
         "${mod}+slash" = "exec ${cheatsheetScript}/bin/sway-cheatsheet";
         "${mod}+question" = "exec ${cheatsheetScript}/bin/sway-cheatsheet";
