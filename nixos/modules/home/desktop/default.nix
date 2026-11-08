@@ -13,6 +13,7 @@
   home.packages = with pkgs; [
     google-chrome
     keepassxc
+    nautilus # Gestionnaire de fichiers graphique GNOME
 
     # Wi-Fi & Réseau
     networkmanagerapplet
