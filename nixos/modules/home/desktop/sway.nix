@@ -11,8 +11,73 @@ let
       ${pkgs.swaylock}/bin/swaylock -f
     fi
   '';
+
+  # Cheat Sheet interactif des raccourcis Sway, Tmux et Neovim via Rofi
+  cheatsheetScript = pkgs.writeShellScriptBin "sway-cheatsheet" ''
+    cat << 'EOF' | ${pkgs.rofi}/bin/rofi -dmenu -i -p "⌨ Raccourcis" -mesg "Filtrez par mot-clé, touche ou outil (Sway, Tmux, Neovim)" -markup-rows -theme-str 'window { width: 960px; height: 580px; } listview { lines: 14; }' > /dev/null
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Return          </span> <span color='#adbac7'>Ouvrir le terminal Ghostty</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + d               </span> <span color='#adbac7'>Lanceur d'applications (Rofi)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + /               </span> <span color='#adbac7'>Afficher ce menu des raccourcis (Cheat Sheet)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + b               </span> <span color='#adbac7'>Lancer Firefox</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + e               </span> <span color='#adbac7'>Explorateur de fichiers (Nautilus)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + g       </span> <span color='#adbac7'>Lancer l'IDE JetBrains GoLand</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + y       </span> <span color='#adbac7'>Explorateur terminal Yazi</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + a               </span> <span color='#adbac7'>Antigravity AI (agy CLI)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + q       </span> <span color='#adbac7'>Fermer la fenêtre active (Kill)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + f               </span> <span color='#adbac7'>Plein écran (Fullscreen toggle)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + Space   </span> <span color='#adbac7'>Basculer fenêtre flottante</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + h / j / k / l   </span> <span color='#adbac7'>Navigation fenêtres (Gauche, Bas, Haut, Droite)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + h/j/k/l </span> <span color='#adbac7'>Déplacer la fenêtre (Gauche, Bas, Haut, Droite)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + 1 .. 6          </span> <span color='#adbac7'>Aller au Workspace (1-3: Samsung horizontal, 4-6: HP portrait)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + 1 .. 6  </span> <span color='#adbac7'>Envoyer la fenêtre vers Workspace 1 .. 6</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + o               </span> <span color='#adbac7'>Déplacer le workspace vers l'écran suivant</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Ctrl + h / l    </span> <span color='#adbac7'>Déplacer le workspace vers l'écran gauche / droite</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Ctrl + j / k    </span> <span color='#adbac7'>Déplacer le workspace vers l'écran bas / haut</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + s       </span> <span color='#adbac7'>Capture d'écran (zone interactive vers presse-papier)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + v       </span> <span color='#adbac7'>Gestionnaire de volume audio (Pavucontrol)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + w       </span> <span color='#adbac7'>Sélecteur Wi-Fi / Réseau (NetworkManager)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + b       </span> <span color='#adbac7'>Gestionnaire Bluetooth (Blueman)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + c       </span> <span color='#adbac7'>Recharger la configuration Sway</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Escape          </span> <span color='#adbac7'>Verrouiller la session (Swaylock)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + e       </span> <span color='#adbac7'>Quitter Sway (Déconnexion Wayland)</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a                </span> <span color='#adbac7'>Touche Préfixe principale de Tmux</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  |             </span> <span color='#adbac7'>Scinder le panneau verticalement (droite)</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  -             </span> <span color='#adbac7'>Scinder le panneau horizontalement (bas)</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  c             </span> <span color='#adbac7'>Créer une nouvelle fenêtre</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  1 .. 9        </span> <span color='#adbac7'>Basculer vers la fenêtre 1 .. 9</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  z             </span> <span color='#adbac7'>Zoomer / Dézoomer le panneau actif (Plein écran)</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  s             </span> <span color='#adbac7'>Sélecteur de projet interactif (Finder fzf)</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  x             </span> <span color='#adbac7'>Fermer le panneau actif</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  H / J / K / L </span> <span color='#adbac7'>Redimensionner les panneaux (Gauche/Bas/Haut/Droite)</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  [             </span> <span color='#adbac7'>Mode Copie / Défilement historique (Vi)</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  r             </span> <span color='#adbac7'>Recharger la configuration Tmux</span>
+<span color='#7ee787' weight='bold'>[Tmux]  </span> <span color='#e5c07b' weight='bold'>Ctrl + a  ?             </span> <span color='#adbac7'>Aide interactive native des touches Tmux</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space                   </span> <span color='#adbac7'>Touche Leader principale de Neovim</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>jk  ou  jj              </span> <span color='#adbac7'>Sortir rapidement du mode insertion</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + f + f           </span> <span color='#adbac7'>Rechercher des fichiers dans le projet (Telescope)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + f + g           </span> <span color='#adbac7'>Rechercher du texte dans les fichiers (Live Grep)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + f + b           </span> <span color='#adbac7'>Parcourir les buffers ouverts (Telescope)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + f + d           </span> <span color='#adbac7'>Afficher les diagnostics LSP (Telescope)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>-                       </span> <span color='#adbac7'>Explorateur de fichiers Oil (dossier parent)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + b + n / p       </span> <span color='#adbac7'>Buffer suivant / précédent</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + b + d           </span> <span color='#adbac7'>Fermer le buffer actif</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + s + v / h       </span> <span color='#adbac7'>Scinder la fenêtre verticalement / horizontalement</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + s + x           </span> <span color='#adbac7'>Fermer le split actif</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + f + m           </span> <span color='#adbac7'>Formater le fichier (LSP / Prettier)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + m + p           </span> <span color='#adbac7'>Aperçu Markdown en direct dans le navigateur (Toggle)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + g + s           </span> <span color='#adbac7'>Statut Git interactif (Telescope)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + g + g           </span> <span color='#adbac7'>Ouvrir Lazygit dans un onglet dédié</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>K                       </span> <span color='#adbac7'>Afficher la doc/signature du symbole (LSP Hover)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>g + d                   </span> <span color='#adbac7'>Aller à la définition (Code ou section Markdown)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>g + r                   </span> <span color='#adbac7'>Lister les références du symbole</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>[ d  /  ] d             </span> <span color='#adbac7'>Diagnostic LSP précédent / suivant</span>
+<span color='#d2a8ff' weight='bold'>[Nav]   </span> <span color='#e5c07b' weight='bold'>Ctrl + h / j / k / l    </span> <span color='#adbac7'>Navigation transparente unifiée Tmux &lt;-&gt; Neovim</span>
+EOF
+  '';
 in
 {
+  home.packages = [ cheatsheetScript ];
+
   wayland.windowManager.sway = {
     enable = true;
     config = {
@@ -89,9 +154,11 @@ in
       };
 
       keybindings = lib.mkOptionDefault {
-        # Lancement applications
+        # Lancement applications & Cheat Sheet
         "${mod}+Return" = "exec ghostty";
         "${mod}+d" = "exec rofi -show drun";
+        "${mod}+slash" = "exec ${cheatsheetScript}/bin/sway-cheatsheet";
+        "${mod}+question" = "exec ${cheatsheetScript}/bin/sway-cheatsheet";
         "${mod}+b" = "exec firefox";
         "${mod}+Shift+g" = "exec goland";
         "${mod}+e" = "exec nautilus";
