@@ -5,6 +5,7 @@
     # Kubernetes & Cloud
     kubectl
     k9s
+    kubectx
     kubernetes-helm
     google-cloud-sdk
 
@@ -17,6 +18,7 @@
     # Data manipulation & CLI
     jq
     yq-go
+    lazygit
     fd
     tree
     btop
