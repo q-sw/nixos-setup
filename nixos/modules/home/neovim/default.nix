@@ -11,7 +11,7 @@
 
     plugins = with pkgs.vimPlugins; [
       # Thème & UI
-      catppuccin-nvim
+      github-nvim-theme
       bufferline-nvim
       lualine-nvim
       nvim-web-devicons

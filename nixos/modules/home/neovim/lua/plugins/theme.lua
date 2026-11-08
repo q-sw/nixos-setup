@@ -1,24 +1,38 @@
-require("catppuccin").setup({
-  flavour = "mocha",
-  transparent_background = false,
-  integrations = {
-    cmp = true,
-    gitsigns = true,
-    bufferline = true,
-    telescope = {
-      enabled = true,
+require("github-theme").setup({
+  options = {
+    transparent = false,
+    styles = {
+      comments = "italic",
+      keywords = "bold",
+      types = "italic,bold",
     },
-    treesitter = true,
-    native_lsp = {
-      enabled = true,
-      underlines = {
-        errors = { "undercurl" },
-        hints = { "undercurl" },
-        warnings = { "undercurl" },
-        information = { "undercurl" },
+    inverse = {
+      match_paren = false,
+      visual = false,
+      search = false,
+    },
+    darken = {
+      floats = true,
+      sidebars = {
+        enable = true,
+        list = { "qf", "vista_kind", "terminal", "packer" },
       },
+    },
+    modules = {
+      cmp = true,
+      diagnostic = {
+        enable = true,
+        background = true,
+      },
+      gitsigns = true,
+      native_lsp = {
+        enable = true,
+        background = true,
+      },
+      telescope = true,
+      treesitter = true,
     },
   },
 })
 
-vim.cmd.colorscheme("catppuccin")
+vim.cmd.colorscheme("github_dark_dimmed")

@@ -35,17 +35,6 @@ bufferline.setup({
     separator_style = "thin",
     always_show_bufferline = true,
   },
-  highlights = (function()
-    local ok_special, ctp_special = pcall(require, "catppuccin.special.bufferline")
-    if ok_special and ctp_special.get_theme then
-      return ctp_special.get_theme()
-    end
-    local ok_legacy, ctp_legacy = pcall(require, "catppuccin.groups.integrations.bufferline")
-    if ok_legacy and ctp_legacy.get then
-      return ctp_legacy.get()
-    end
-    return nil
-  end)(),
 })
 
 local map = vim.keymap.set
