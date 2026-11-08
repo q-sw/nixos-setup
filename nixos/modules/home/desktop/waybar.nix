@@ -14,7 +14,7 @@
 
         modules-left = [ "sway/workspaces" "sway/mode" "sway/window" ];
         modules-center = [ "clock" ];
-        modules-right = [ "pulseaudio" "bluetooth" "network" "cpu" "memory" "battery" "tray" ];
+        modules-right = [ "pulseaudio" "cpu" "memory" "battery" "tray" ];
 
         "sway/workspaces" = {
           disable-scroll = true;

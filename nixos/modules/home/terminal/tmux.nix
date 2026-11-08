@@ -21,7 +21,7 @@ let
     if [[ $# -eq 1 ]]; then
         selected=$1
     else
-        selected=$(find "$HOME/dev/" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | fzf)
+        selected=$(find "$HOME/dev/" -mindepth 1 -maxdepth 2 -type d 2>/dev/null | fzf)
     fi
     if [[ -z $selected ]]; then
         exit 0
@@ -31,6 +31,7 @@ let
     if [[ -z $TMUX ]] && [[ -z $tmux_running ]]; then
         tmux new-session -ds "''${selected_name}" -c "''${selected}"
         tmux rename-window -t "''${selected_name}:1" vim
+        tmux send-keys -t "''${selected_name}:vim" "vim" C-m
         tmux new-window -t "''${selected_name}" -n git -c "''${selected}"
         tmux new-window -t "''${selected_name}" -n ia -c "''${selected}"
         tmux send-keys -t "''${selected_name}:ia" "agy" C-m

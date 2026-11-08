@@ -21,6 +21,8 @@ in
     toCheck:
       - path: "dev"
         is_repo: false
+      - path: "dev/tmp"
+        is_repo: false
     gitConfigPath: ""
     kubeConfigPath: ""
     vpnConfigPath: ""
