@@ -1,7 +1,8 @@
 local map = vim.keymap.set
 
--- Sortie rapide du mode insertion
-map("i", "jk", "<Esc>", { desc = "Quitter le mode insertion" })
+-- Sortie rapide du mode insertion (jk ou jj)
+map("i", "jk", "<Esc>", { desc = "Quitter le mode insertion (jk)" })
+map("i", "jj", "<Esc>", { desc = "Quitter le mode insertion (jj)" })
 
 -- Déplacement de lignes sélectionnées en mode visuel (J / K)
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Déplacer la sélection vers le bas" })
@@ -35,3 +36,18 @@ map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Rechercher text
 map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Rechercher buffers" })
 map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Aide Neovim" })
 map("n", "<leader>fd", "<cmd>Telescope diagnostics<CR>", { desc = "Diagnostics LSP" })
+
+-- Raccourcis Git Telescope & Lazygit
+map("n", "<leader>gs", "<cmd>Telescope git_status<CR>", { desc = "Git Status" })
+map("n", "<leader>gc", "<cmd>Telescope git_commits<CR>", { desc = "Git Commits" })
+map("n", "<leader>gb", "<cmd>Telescope git_branches<CR>", { desc = "Git Branches" })
+map("n", "<leader>gg", "<cmd>tabnew | terminal lazygit<CR>", { desc = "Ouvrir Lazygit" })
+
+-- Surbrillance automatique lors d'une copie (Yank)
+vim.api.nvim_create_autocmd("TextYankPost", {
+  desc = "Surbrillance lors de la copie de texte",
+  group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+  callback = function()
+    vim.highlight.on_yank({ timeout = 200 })
+  end,
+})
