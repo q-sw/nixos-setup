@@ -16,3 +16,6 @@ result-*
 *.swo
 *~
 .DS_Store
+
+# User scratch / old imports
+old/
