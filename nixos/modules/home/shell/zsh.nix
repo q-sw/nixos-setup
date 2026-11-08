@@ -16,12 +16,27 @@
     };
 
     shellAliases = {
-      # Navigation & Fichiers
-      ls = "eza --icons";
-      ll = "eza -l --icons";
-      la = "eza -la --icons";
+      # Navigation rapide
+      c = "clear";
+      e = "exit";
+      dev = "cd ~/dev";
+      dl = "cd ~/Downloads";
+      doc = "cd ~/Documents";
+
+      # Fichiers & Recherche
+      l = "ls -alh";
+      ll = "ls -lathr";
+      ls = "ls --color=auto";
+      grep = "grep --color=auto";
+      egrep = "egrep --color=auto";
+      fgrep = "fgrep --color=auto";
       cat = "bat --paging=never";
-      grep = "rg";
+
+      # Git & LazyGit
+      g = "git";
+      gs = "git status";
+      gc = "git commit -m";
+      lg = "lazygit";
 
       # Éditeur
       v = "nvim";
@@ -35,10 +50,20 @@
       wifi = "nmtui";
       bt = "bluetui";
 
-      # Outils SRE / DevOps
+      # Kubernetes & Cloud
       k = "kubectl";
+      kc = "kubectx";
+      kn = "kubens";
+
+      # Terraform
       tf = "terraform";
-      g = "git";
+      tfa = "terraform apply";
+      tfaa = "terraform apply --auto-approve";
+      tfd = "terraform destroy";
+      tfi = "terraform init";
+      tfp = "terraform plan";
+
+      # Conteneurs
       d = "docker";
       dc = "docker compose";
 
