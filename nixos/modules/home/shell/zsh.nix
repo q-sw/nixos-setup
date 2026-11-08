@@ -38,10 +38,11 @@
       gc = "git commit -m";
       lg = "lazygit";
 
-      # Éditeur
+      # Éditeur & Notes
       v = "nvim";
       vi = "nvim";
       vim = "nvim";
+      qn = "quicknote";
 
       # AI Assistant
       ai = "agy";

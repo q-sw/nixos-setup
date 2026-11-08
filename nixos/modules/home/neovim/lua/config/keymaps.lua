@@ -30,6 +30,25 @@ map("n", "<leader>sx", "<cmd>close<CR>", { desc = "Fermer le split" })
 -- Raccourci explorateur de fichiers Oil
 map("n", "-", "<cmd>Oil<CR>", { desc = "Ouvrir l'explorateur Oil (dossier parent)" })
 
+-- Quick Note Markdown du jour
+map("n", "<leader>qn", function()
+  local today = os.date("%Y-%m-%d")
+  local dir = vim.fn.expand("~/Documents")
+  local file = dir .. "/" .. today .. ".md"
+  if vim.fn.filereadable(file) == 0 then
+    vim.fn.mkdir(dir, "p")
+    local lines = {
+      "# Note du " .. os.date("%d/%m/%Y"),
+      "",
+      "## Notes",
+      "",
+      "- ",
+    }
+    vim.fn.writefile(lines, file)
+  end
+  vim.cmd("edit " .. vim.fn.fnameescape(file))
+end, { desc = "Ouvrir la Quick Note du jour" })
+
 -- Raccourcis Telescope
 map("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Rechercher fichiers" })
 map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Rechercher texte (grep)" })

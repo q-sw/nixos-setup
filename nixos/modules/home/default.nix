@@ -9,6 +9,7 @@
     ./neovim
     ./packages/antigravity
     ./packages/cli
+    ./packages/quicknote
   ];
 
   home.username = "qsw";

@@ -16,6 +16,7 @@ let
   cheatsheetScript = pkgs.writeShellScriptBin "sway-cheatsheet" ''
     cat << 'EOF' | ${pkgs.rofi}/bin/rofi -dmenu -i -p "⌨ Raccourcis" -mesg "Filtrez par mot-clé, touche ou outil (Sway, Tmux, Neovim)" -markup-rows -theme-str 'window { width: 960px; height: 580px; } listview { lines: 14; }' > /dev/null
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Return          </span> <span color='#adbac7'>Ouvrir le terminal Ghostty</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + n               </span> <span color='#adbac7'>Quick Note Markdown du jour (Neovim)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + d               </span> <span color='#adbac7'>Lanceur d'applications (Rofi)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + /               </span> <span color='#adbac7'>Afficher ce menu des raccourcis (Cheat Sheet)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + b               </span> <span color='#adbac7'>Lancer Firefox</span>
@@ -65,6 +66,7 @@ let
 <span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + s + x           </span> <span color='#adbac7'>Fermer le split actif</span>
 <span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + f + m           </span> <span color='#adbac7'>Formater le fichier (LSP / Prettier)</span>
 <span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + m + p           </span> <span color='#adbac7'>Aperçu Markdown en direct dans le navigateur (Toggle)</span>
+<span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + q + n           </span> <span color='#adbac7'>Ouvrir la Quick Note Markdown du jour</span>
 <span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + g + s           </span> <span color='#adbac7'>Statut Git interactif (Telescope)</span>
 <span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>Space + g + g           </span> <span color='#adbac7'>Ouvrir Lazygit dans un onglet dédié</span>
 <span color='#f0883e' weight='bold'>[Neovim]</span> <span color='#e5c07b' weight='bold'>K                       </span> <span color='#adbac7'>Afficher la doc/signature du symbole (LSP Hover)</span>
@@ -156,6 +158,7 @@ in
       keybindings = lib.mkOptionDefault {
         # Lancement applications & Cheat Sheet
         "${mod}+Return" = "exec ghostty";
+        "${mod}+n" = "exec ghostty -e quicknote";
         "${mod}+d" = "exec rofi -show drun";
         "${mod}+slash" = "exec ${cheatsheetScript}/bin/sway-cheatsheet";
         "${mod}+question" = "exec ${cheatsheetScript}/bin/sway-cheatsheet";
