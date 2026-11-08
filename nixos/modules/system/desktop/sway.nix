@@ -15,6 +15,12 @@
     ];
   };
 
+  # Display Manager : GDM configuré avec session Sway par défaut
+  services.displayManager = {
+    gdm.enable = true;
+    defaultSession = "sway";
+  };
+
   # Activation du démon dconf (requis pour les préférences et le mode sombre GTK / Libadwaita)
   programs.dconf.enable = true;
 
