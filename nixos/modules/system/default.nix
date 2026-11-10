@@ -20,6 +20,7 @@
 
     # Hardware
     ./hardware/bluetooth.nix
+    ./hardware/storage.nix
 
     # Security
     ./security/polkit.nix

@@ -124,6 +124,7 @@ in
           { app_id = "^org\\.pulseaudio\\.pavucontrol$"; }
           { app_id = "^blueman-manager$"; }
           { app_id = "^(yubioath-flutter|com\\.yubico\\.yubioath)$"; }
+          { app_id = "^zenity$"; }
         ];
       };
 

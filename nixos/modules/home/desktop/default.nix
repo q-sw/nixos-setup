@@ -10,6 +10,7 @@
     ./kanshi.nix
     ./firefox.nix
     ./keepass-sync.nix
+    ./udiskie.nix
   ];
 
   home.packages = with pkgs; [
