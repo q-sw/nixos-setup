@@ -18,9 +18,14 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    keepass-sync = {
+      url = "github:q-sw/keepass-sync";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, disko, sops-nix, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, disko, sops-nix, keepass-sync, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -35,6 +40,7 @@
         modules = [
           disko.nixosModules.disko
           sops-nix.nixosModules.sops
+          keepass-sync.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

@@ -7,6 +7,9 @@
     ../../modules/system
   ];
 
+  # Pré-requis système pour la synchronisation KeePass (gnome-keyring PAM, outils CLI)
+  services.keepass-sync.enable = true;
+
   # Rattachement de l'environnement Home-Manager pour l'utilisateur qsw
   home-manager.users.qsw = import ../../modules/home;
 }

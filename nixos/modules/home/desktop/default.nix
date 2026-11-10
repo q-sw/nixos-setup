@@ -9,6 +9,7 @@
     ./swaylock.nix
     ./kanshi.nix
     ./firefox.nix
+    ./keepass-sync.nix
   ];
 
   home.packages = with pkgs; [
