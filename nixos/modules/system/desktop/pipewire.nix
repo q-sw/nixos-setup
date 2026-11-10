@@ -19,5 +19,56 @@
         };
       };
     };
+
+    # Basculement automatique des flux audio (entrée & sortie) lors de la connexion
+    # d'un périphérique audio (casque Bluetooth, écouteurs, DAC USB)
+    extraConfig.pipewire-pulse = {
+      "10-switch-on-connect" = {
+        "pulse.cmd" = [
+          {
+            cmd = "load-module";
+            args = "module-switch-on-connect";
+          }
+        ];
+      };
+    };
+
+    # Priorité élevée pour les périphériques Bluetooth dans WirePlumber et basculement automatique
+    # du profil casque (A2DP haute qualité <-> micro HSP/HFP lors d'appels)
+    wireplumber.extraConfig = {
+      "10-bluetooth-policy" = {
+        "wireplumber.settings" = {
+          "bluetooth.autoswitch-to-headset-profile" = true;
+        };
+        "monitor.bluez.rules" = [
+          {
+            matches = [
+              {
+                "node.name" = "~bluez_output.*";
+              }
+            ];
+            actions = {
+              update-props = {
+                "priority.driver" = 2050;
+                "priority.session" = 2050;
+              };
+            };
+          }
+          {
+            matches = [
+              {
+                "node.name" = "~bluez_input.*";
+              }
+            ];
+            actions = {
+              update-props = {
+                "priority.driver" = 2050;
+                "priority.session" = 2050;
+              };
+            };
+          }
+        ];
+      };
+    };
   };
 }
