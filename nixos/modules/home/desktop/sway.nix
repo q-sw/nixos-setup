@@ -123,6 +123,7 @@ in
           { app_id = "^pavucontrol$"; }
           { app_id = "^org\\.pulseaudio\\.pavucontrol$"; }
           { app_id = "^blueman-manager$"; }
+          { app_id = "^(yubioath-flutter|com\\.yubico\\.yubioath)$"; }
         ];
       };
 
@@ -258,10 +259,12 @@ in
       workspace 1 output "Samsung Electric Company C27F390 H4ZM502967" DP-8 DP-12 eDP-1
       workspace 2 output "Samsung Electric Company C27F390 H4ZM502967" DP-8 DP-12 eDP-1
       workspace 3 output "Samsung Electric Company C27F390 H4ZM502967" DP-8 DP-12 eDP-1
+      workspace 4 output "Samsung Electric Company C27F390 H4ZM502967" DP-8 DP-12 eDP-1
       # HP E243i (droite / vertical portrait)
-      workspace 4 output "HP Inc. HP E243i 6CM9171GF4" DP-10 DP-9 "Samsung Electric Company C27F390 H4ZM502967" eDP-1
       workspace 5 output "HP Inc. HP E243i 6CM9171GF4" DP-10 DP-9 "Samsung Electric Company C27F390 H4ZM502967" eDP-1
       workspace 6 output "HP Inc. HP E243i 6CM9171GF4" DP-10 DP-9 "Samsung Electric Company C27F390 H4ZM502967" eDP-1
+      workspace 7 output "HP Inc. HP E243i 6CM9171GF4" DP-10 DP-9 "Samsung Electric Company C27F390 H4ZM502967" eDP-1
+      workspace 8 output "HP Inc. HP E243i 6CM9171GF4" DP-10 DP-9 "Samsung Electric Company C27F390 H4ZM502967" eDP-1
       workspace 10 output eDP-1
     '';
   };

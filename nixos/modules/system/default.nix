@@ -24,5 +24,6 @@
     # Security
     ./security/polkit.nix
     ./security/sops.nix
+    ./security/yubikey.nix
   ];
 }
