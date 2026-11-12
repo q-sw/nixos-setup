@@ -28,6 +28,8 @@ let
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + a               </span> <span color='#adbac7'>Antigravity AI (agy CLI)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + q       </span> <span color='#adbac7'>Fermer la fenêtre active (Kill)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + f               </span> <span color='#adbac7'>Plein écran (Fullscreen toggle)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + w               </span> <span color='#adbac7'>Basculer le mode onglets (Tabbed / Tiling)</span>
+<span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Tab / Shift+Tab </span> <span color='#adbac7'>Changer d'onglet (Onglet suivant / précédent)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + Space   </span> <span color='#adbac7'>Basculer fenêtre flottante</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + h / j / k / l   </span> <span color='#adbac7'>Navigation fenêtres (Gauche, Bas, Haut, Droite)</span>
 <span color='#539bf5' weight='bold'>[Sway]  </span> <span color='#e5c07b' weight='bold'>Super + Shift + h/j/k/l </span> <span color='#adbac7'>Déplacer la fenêtre (Gauche, Bas, Haut, Droite)</span>
@@ -181,6 +183,12 @@ in
         "${mod}+k" = "focus up";
         "${mod}+l" = "focus right";
 
+        # Disposition & Mode Onglets (Tabbed layout)
+        "${mod}+w" = "layout toggle tabbed split";
+        "${mod}+s" = "layout toggle split";
+        "${mod}+Tab" = "focus right";
+        "${mod}+Shift+Tab" = "focus left";
+
         # Déplacement fenêtres Vim-like
         "${mod}+Shift+h" = "move left";
         "${mod}+Shift+j" = "move down";
@@ -251,6 +259,9 @@ in
     };
 
     extraConfig = ''
+      # Alignement centré des titres dans les onglets et barres de fenêtres
+      title_align center
+
       # Gestion intelligente du capot (Clamshell si écran externe branché, sinon verrouillage)
       bindswitch --reload --locked lid:on exec ${clamshellScript}
       bindswitch --reload --locked lid:off exec ${pkgs.sway}/bin/swaymsg output eDP-1 enable
