@@ -69,6 +69,15 @@
           }
         ];
       };
+
+      # Empêcher WirePlumber de figer la carte son interne (Realtek ALC257 / UCM)
+      # sur le profil "HiFi (Mic1, Mic2, Speaker)", ce qui bloque la bascule automatique
+      # vers "HiFi (Headphones, Mic1, Mic2)" lors du branchement d'un casque en jack 3.5mm
+      "20-jack-autoswitch" = {
+        "wireplumber.settings" = {
+          "device.restore-profile" = false;
+        };
+      };
     };
   };
 }
