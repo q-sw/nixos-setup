@@ -104,7 +104,9 @@ in
       set -g window-status-current-format "#[fg=#ffffff,bg=#373e47,bold] #I:#W "
       set -g pane-border-style "fg=#373e47"
       set -g pane-active-border-style "fg=#539bf5"
-      set -g message-style "bg=#539bf5,fg=#1c2128,bold"
+      # tmux >= 3.7 : `fill=` est requis pour recouvrir toute la largeur de la barre de statut
+      set -g message-style "bg=#539bf5,fg=#1c2128,bold,fill=#539bf5"
+      set -g message-command-style "bg=#373e47,fg=#ffffff,bold,fill=#373e47"
 
       # Persistance automatique via continuum
       set -g @continuum-restore 'on'
