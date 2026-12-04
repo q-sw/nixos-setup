@@ -21,12 +21,33 @@ let
     if [[ $# -eq 1 ]]; then
         selected=$1
     else
-        selected=$(find "$HOME/dev/" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | fzf)
+        list_projects() {
+            for base in "$HOME/dev/active" "$HOME/dev/playground" "$HOME/dev/archive"; do
+                [[ -d "$base" ]] || continue
+                for dir in "$base"/*; do
+                    [[ -d "$dir" ]] || continue
+                    if [[ -d "$dir/.bare" ]]; then
+                        for wt in "$dir"/*; do
+                            [[ -d "$wt" ]] && echo "''${wt#"$HOME/dev/"}"
+                        done
+                    else
+                        echo "''${dir#"$HOME/dev/"}"
+                    fi
+                done
+            done
+        }
+        choice=$(list_projects | fzf)
+        [[ -n $choice ]] && selected="$HOME/dev/$choice"
     fi
     if [[ -z $selected ]]; then
         exit 0
     fi
-    selected_name=$(basename "$selected" | tr . _)
+    if [[ -d "$(dirname "$selected")/.bare" ]]; then
+        selected_name="$(basename "$(dirname "$selected")")_$(basename "$selected")"
+    else
+        selected_name=$(basename "$selected")
+    fi
+    selected_name=$(echo "$selected_name" | tr . _)
     tmux_running=$(pgrep tmux)
     if [[ -z $TMUX ]] && [[ -z $tmux_running ]]; then
         tmux new-session -ds "''${selected_name}" -c "''${selected}"
