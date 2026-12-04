@@ -43,7 +43,7 @@
               status = "enable";
               mode = "1920x1200";
               position = "1920,0";
-              transform = "90";
+              transform = "270";
             }
             {
               criteria = "eDP-1";
