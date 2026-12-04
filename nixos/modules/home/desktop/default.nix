@@ -19,6 +19,7 @@
     keepassxc
     nautilus # Gestionnaire de fichiers graphique GNOME
     jetbrains.goland # IDE Go JetBrains en remplacement de VSCode
+    vlc
 
     # Wi-Fi & Réseau
     networkmanagerapplet
