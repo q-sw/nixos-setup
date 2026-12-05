@@ -19,9 +19,9 @@ in
   xdg.configFile."cliconfig.yaml".text = ''
     mainPath: /home/qsw
     toCheck:
-      - path: "dev"
+      - path: "dev/active"
         is_repo: false
-      - path: "dev/tmp"
+      - path: "dev/playground"
         is_repo: false
     gitConfigPath: ""
     kubeConfigPath: ""
