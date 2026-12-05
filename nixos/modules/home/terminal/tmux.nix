@@ -22,7 +22,7 @@ let
         selected=$1
     else
         list_projects() {
-            for base in "$HOME/dev/active" "$HOME/dev/playground" "$HOME/dev/archive"; do
+            for base in "$HOME/dev/active" "$HOME/dev/pro" "$HOME/dev/playground" "$HOME/dev/archive"; do
                 [[ -d "$base" ]] || continue
                 for dir in "$base"/*; do
                     [[ -d "$dir" ]] || continue
@@ -55,7 +55,7 @@ let
         tmux send-keys -t "''${selected_name}:vim" "vim" C-m
         tmux new-window -t "''${selected_name}" -n git -c "''${selected}"
         tmux new-window -t "''${selected_name}" -n ia -c "''${selected}"
-        tmux send-keys -t "''${selected_name}:ia" "agy" C-m
+        tmux send-keys -t "''${selected_name}:ia" "agy -c" C-m
         tmux new-window -t "''${selected_name}" -n shell -c "''${selected}"
         tmux attach -t "''${selected_name}"
         exit 0
@@ -65,7 +65,7 @@ let
         tmux rename-window -t "''${selected_name}:1" vim
         tmux new-window -t "''${selected_name}" -n git -c "''${selected}"
         tmux new-window -t "''${selected_name}" -n ia -c "''${selected}"
-        tmux send-keys -t "''${selected_name}:ia" "agy" C-m
+        tmux send-keys -t "''${selected_name}:ia" "agy -c" C-m
         tmux new-window -t "''${selected_name}" -n shell -c "''${selected}"
     fi
     tmux switch-client -t "''${selected_name}"
@@ -133,7 +133,7 @@ in
       set -g @continuum-restore 'on'
 
       # Popup flottante pour l'agent IA agy (Ctrl-a a)
-      bind a display-popup -E -w 85% -h 85% -d "#{pane_current_path}" "agy"
+      bind a display-popup -E -w 85% -h 85% -d "#{pane_current_path}" "agy -c"
 
       # Tuer proprement la session active sans passer par choose-tree (contournement bug tmux 3.8)
       bind X confirm-before -p "kill-session #S? (y/n)" kill-session
