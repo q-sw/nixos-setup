@@ -134,6 +134,9 @@ in
 
       # Popup flottante pour l'agent IA agy (Ctrl-a a)
       bind a display-popup -E -w 85% -h 85% -d "#{pane_current_path}" "agy"
+
+      # Tuer proprement la session active sans passer par choose-tree (contournement bug tmux 3.8)
+      bind X confirm-before -p "kill-session #S? (y/n)" kill-session
     '';
   };
 }
