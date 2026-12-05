@@ -22,6 +22,8 @@ in
     toCheck:
       - path: "dev/active"
         is_repo: false
+      - path: "dev/pro"
+        is_repo: false
       - path: "dev/playground"
         is_repo: false
     gitConfigPath: ""
