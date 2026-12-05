@@ -3,13 +3,14 @@
 let
   cli = pkgs.buildGoModule {
     pname = "cli";
-    version = "v1.1.1";
+    version = "v1.1.2";
     vendorHash = "sha256-Y/OQOYzCZ6Rv1T3FDWfFhdgskd1Ugv+RIfL6GCkDaOg=";
+    nativeCheckInputs = [ pkgs.git ];
     src = pkgs.fetchFromGitHub {
       owner = "q-sw";
       repo = "cli";
-      rev = "v1.1.1";
-      hash = "sha256-pFENp38zF/pZkFzsFIdM2MG9Uma9in8xX6ocLKSv7hk=";
+      rev = "v1.1.2";
+      hash = "sha256-ms1qKe+d4ZHL1O5klvW1tTJU62LMOdCjXPJcgYo90e4=";
     };
   };
 in
