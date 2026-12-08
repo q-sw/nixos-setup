@@ -39,6 +39,12 @@ local servers = {
     },
   },
   pyright = {},
+  ruff = {
+    on_attach = function(client)
+      -- Laisser pyright gérer le hover pour éviter les doublons
+      client.server_capabilities.hoverProvider = false
+    end,
+  },
   nil_ls = {
     settings = {
       ["nil"] = {
@@ -60,6 +66,8 @@ local servers = {
   },
   dockerls = {},
   marksman = {},
+  bashls = {},
+  ansiblels = {},
 }
 
 -- Activation via l'API native Neovim 0.11+ (vim.lsp.config) avec repli lspconfig legacy

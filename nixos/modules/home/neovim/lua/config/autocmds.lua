@@ -34,21 +34,37 @@ autocmd("BufWritePre", {
   end,
 })
 
--- Formatage automatique des fichiers Markdown avec prettier à la sauvegarde
+local function format_with_cmd(cmd)
+  local view = vim.fn.winsaveview()
+  vim.cmd("%!" .. cmd)
+  if vim.v.shell_error ~= 0 then
+    vim.cmd("undo")
+  end
+  vim.fn.winrestview(view)
+end
+
+-- Formatage automatique à la sauvegarde (LSP + formatters CLI dédiés)
 autocmd("BufWritePre", {
-  group = augroup("markdown_autoformat", { clear = true }),
-  pattern = { "*.md", "*.markdown" },
-  callback = function()
-    local view = vim.fn.winsaveview()
-    if vim.fn.executable("prettier") == 1 then
-      vim.cmd([[%!prettier --stdin-filepath %]])
-      if vim.v.shell_error ~= 0 then
-        vim.cmd([[undo]])
+  group = augroup("autoformat", { clear = true }),
+  pattern = "*",
+  callback = function(args)
+    local ft = vim.bo[args.buf].filetype
+    if ft == "markdown" or ft == "yaml" or ft == "yaml.ansible" then
+      if vim.fn.executable("prettier") == 1 then
+        format_with_cmd("prettier --stdin-filepath %")
+      else
+        vim.lsp.buf.format({ bufnr = args.buf, async = false, timeout_ms = 2000 })
       end
-    else
-      vim.lsp.buf.format({ async = false })
+      return
     end
-    vim.fn.winrestview(view)
+    if (ft == "sh" or ft == "bash") and vim.fn.executable("shfmt") == 1 then
+      format_with_cmd("shfmt -i 2 -ci -")
+      return
+    end
+    local clients = vim.lsp.get_clients({ bufnr = args.buf, method = "textDocument/formatting" })
+    if #clients > 0 then
+      vim.lsp.buf.format({ bufnr = args.buf, async = false, timeout_ms = 2000 })
+    end
   end,
 })
 

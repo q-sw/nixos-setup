@@ -50,6 +50,8 @@
       yaml-language-server
       dockerfile-language-server
       marksman
+      bash-language-server
+      ansible-language-server
 
       # Formatters & Linters
       ruff
@@ -57,6 +59,9 @@
       nixfmt
       statix
       prettier
+      shfmt
+      shellcheck
+      ansible-lint
 
       # Outils CLI requis par Telescope / Treesitter
       ripgrep
