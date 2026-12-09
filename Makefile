@@ -35,6 +35,14 @@ vm-run: vm ## Compiler et exécuter la VM QEMU de test (avec disque frais à jou
 	rm -f $(HOST).qcow2
 	./result/bin/run-$(HOST)-vm
 
+.PHONY: image-qcow2
+image-qcow2: ## Générer une image disque .qcow2 autonome exportable (result-qcow2/)
+	nix build .#qcow2 -o result-qcow2
+
+.PHONY: image-iso
+image-iso: ## Générer une image .iso Live USB exportable (result-iso/)
+	nix build .#iso -o result-iso
+
 .PHONY: update
 update: ## Mettre à jour les dépendances du flake (flake.lock)
 	nix flake update

@@ -32,6 +32,43 @@
         inherit system;
         config.allowUnfree = true;
       };
+
+      sharedHomeManagerModule = {
+        home-manager.useGlobalPkgs = true;
+        home-manager.useUserPackages = true;
+        home-manager.backupFileExtension = "backup";
+        home-manager.extraSpecialArgs = { inherit inputs; };
+        home-manager.users.qsw = import ./nixos/modules/home;
+      };
+
+      mkPortableImage =
+        extraModules:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs; };
+          modules = [
+            sops-nix.nixosModules.sops
+            keepass-sync.nixosModules.default
+            home-manager.nixosModules.home-manager
+            sharedHomeManagerModule
+            ./nixos/modules/system
+            (
+              { lib, ... }:
+              {
+                nixpkgs.hostPlatform = system;
+                services.keepass-sync.enable = true;
+                users.users.qsw.initialPassword = "qsw";
+                services.getty.autologinUser = lib.mkDefault "qsw";
+                environment.loginShellInit = ''
+                  if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" -eq 1 ]; then
+                    exec sway
+                  fi
+                '';
+              }
+            )
+          ]
+          ++ extraModules;
+        };
     in
     {
       nixosConfigurations.thinkpad = nixpkgs.lib.nixosSystem {
@@ -50,6 +87,52 @@
           }
           ./nixos/deployments/thinkpad
         ];
+      };
+
+      packages.${system} = {
+        qcow2 =
+          (mkPortableImage [
+            disko.nixosModules.disko
+            (
+              { modulesPath, ... }:
+              {
+                imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
+                environment.variables.WLR_NO_HARDWARE_CURSORS = "1";
+                disko.memSize = 4096;
+                disko.imageBuilder.imageFormat = "qcow2";
+                disko.devices.disk.main = {
+                  type = "disk";
+                  imageName = "thinkpad-portable";
+                  imageSize = "35G";
+                  content = {
+                    type = "gpt";
+                    partitions = {
+                      ESP = {
+                        size = "512M";
+                        type = "EF00";
+                        content = {
+                          type = "filesystem";
+                          format = "vfat";
+                          mountpoint = "/boot";
+                          mountOptions = [ "umask=0077" ];
+                        };
+                      };
+                      root = {
+                        size = "100%";
+                        content = {
+                          type = "filesystem";
+                          format = "ext4";
+                          mountpoint = "/";
+                        };
+                      };
+                    };
+                  };
+                };
+              }
+            )
+          ]).config.system.build.diskoImages;
+
+        iso = (mkPortableImage [ ]).config.system.build.images.iso;
       };
 
       formatter.${system} = pkgs.nixfmt;
