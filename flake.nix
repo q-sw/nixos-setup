@@ -23,9 +23,14 @@
       url = "github:q-sw/keepass-sync";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    hardening = {
+      url = "github:q-sw/system-hardening/v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, disko, sops-nix, keepass-sync, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, disko, sops-nix, keepass-sync, hardening, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -38,6 +43,7 @@
         home-manager.useUserPackages = true;
         home-manager.backupFileExtension = "backup";
         home-manager.extraSpecialArgs = { inherit inputs; };
+        home-manager.sharedModules = [ hardening.homeManagerModules.firefox ];
         home-manager.users.qsw = import ./nixos/modules/home;
       };
 
@@ -49,6 +55,7 @@
           modules = [
             sops-nix.nixosModules.sops
             keepass-sync.nixosModules.default
+            hardening.nixosModules.workstation
             home-manager.nixosModules.home-manager
             sharedHomeManagerModule
             ./nixos/modules/system
@@ -78,12 +85,14 @@
           disko.nixosModules.disko
           sops-nix.nixosModules.sops
           keepass-sync.nixosModules.default
+          hardening.nixosModules.workstation
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
             home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.sharedModules = [ hardening.homeManagerModules.firefox ];
           }
           ./nixos/deployments/thinkpad
         ];

@@ -23,6 +23,7 @@
     ./hardware/storage.nix
 
     # Security
+    ./security/hardening.nix
     ./security/polkit.nix
     ./security/sops.nix
     ./security/yubikey.nix
