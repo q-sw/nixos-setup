@@ -87,8 +87,20 @@ in
     plugins = with pkgs.tmuxPlugins; [
       sensible
       vim-tmux-navigator
-      resurrect
-      continuum
+      {
+        plugin = resurrect;
+        extraConfig = ''
+          set -g @resurrect-strategy-nvim 'session'
+          set -g @resurrect-capture-pane-contents 'on'
+        '';
+      }
+      {
+        plugin = continuum;
+        extraConfig = ''
+          set -g @continuum-restore 'on'
+          set -g @continuum-save-interval '15'
+        '';
+      }
     ];
 
     extraConfig = ''
@@ -120,7 +132,7 @@ in
       set -g status-left-length 40
       set -g status-left "#[bg=#539bf5,fg=#1c2128,bold] #S #[bg=#1c2128,fg=#adbac7] "
       set -g status-right-length 80
-      set -g status-right "#[fg=#768390]%d/%m %H:%M #[bg=#444c56,fg=#adbac7] #h "
+      set -g status-right "#[fg=#768390]%d/%m %H:%M #[bg=#444c56,fg=#adbac7] #h #(${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum/scripts/continuum_save.sh)"
       set -g window-status-format "#[fg=#768390,bg=#1c2128] #I:#W "
       set -g window-status-current-format "#[fg=#ffffff,bg=#373e47,bold] #I:#W "
       set -g pane-border-style "fg=#373e47"
@@ -128,9 +140,6 @@ in
       # tmux >= 3.7 : `fill=` est requis pour recouvrir toute la largeur de la barre de statut
       set -g message-style "bg=#539bf5,fg=#1c2128,bold,fill=#539bf5"
       set -g message-command-style "bg=#373e47,fg=#ffffff,bold,fill=#373e47"
-
-      # Persistance automatique via continuum
-      set -g @continuum-restore 'on'
 
       # Popup flottante pour l'agent IA agy (Ctrl-a a)
       bind a display-popup -E -w 85% -h 85% -d "#{pane_current_path}" "agy -c"
