@@ -1,21 +1,15 @@
 { pkgs, ... }:
 
 {
+  # Socle durci (télémétrie, studies, Pocket, HTTPS-Only, uBlock Origin) via system-hardening
+  hardening.home.firefox.enable = true;
+
   programs.firefox = {
-    enable = true;
     configPath = ".mozilla/firefox";
     nativeMessagingHosts = [ pkgs.keepassxc ];
 
     policies = {
-      DisableTelemetry = true;
-      DisableFirefoxStudies = true;
-      DisablePocket = true;
       ExtensionSettings = {
-        # uBlock Origin
-        "uBlock0@raymondhill.net" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
-          installation_mode = "force_installed";
-        };
         # KeePassXC-Browser (intégration native avec KeePassXC)
         "keepassxc-browser@keepassxc.org" = {
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser/latest.xpi";

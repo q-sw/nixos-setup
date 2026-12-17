@@ -4,11 +4,6 @@
   networking.hostName = "thinkpad";
   networking.networkmanager.enable = true;
 
-  networking.firewall = {
-    enable = true;
-    allowPing = true;
-  };
-
   # Split DNS pour le homelab via systemd-resolved
   services.resolved = {
     enable = true;
